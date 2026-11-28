@@ -1,0 +1,17 @@
+---
+// Principle cards for the Playbook (home page and /playbook).
+import { plays } from '../data/playbook';
+import { link } from '../data/link';
+---
+<ul class="plays">
+  {plays.map((p) => (
+    <li>
+      <a class="play-card" href={link(`/playbook/${p.slug}`)}>
+        <div class="play-top"><span class="play-num">{p.num} · {p.title}</span><span class="play-read">Read →</span></div>
+        <h3>{p.rule}</h3>
+        <p>{p.summary}</p>
+        <div class="play-seen"><span>Seen in</span>{p.seenIn.map((s) => <span class="play-chip">{s.title === 'Staff Data Engineer' ? 'Staff DE engagement' : s.title}</span>)}</div>
+      </a>
+    </li>
+  ))}
+</ul>

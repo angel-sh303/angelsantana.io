@@ -2,9 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Story from '../components/Story.astro';
 import Projects from '../components/Projects.astro';
+import PlaybookSection from '../components/PlaybookSection.astro';
 import {
   person, links, about, offTheClock,
-  notes, now, toolbox, contact,
+  now, toolbox, contact,
 } from '../data/site';
 import { link } from '../data/link';
 const initials = person.name.split(' ').slice(0, 2).map((w) => w[0]).join('');
@@ -58,17 +59,7 @@ const initials = person.name.split(' ').slice(0, 2).map((w) => w[0]).join('');
 
   <Projects />
 
-  <section id="notes" class="section wrap">
-    <div class="section-head"><h2 class="h2">Notes</h2></div>
-    <div class="note-list">
-      {notes.map((n) => (
-        <a class="note-row" href={link(`/notes/${n.slug}`)}>
-          <span class="note-title">{n.title}</span>
-          <span class="muted">{n.teaser} →</span>
-        </a>
-      ))}
-    </div>
-  </section>
+  <PlaybookSection />
 
   <section id="now" class="section wrap">
     <div class="duo">

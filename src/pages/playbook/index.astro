@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlaybookCards from '../../components/PlaybookCards.astro';
+import { playbookIntro } from '../../data/playbook';
+import { link } from '../../data/link';
+---
+<Base title="Playbook · Angel Santana Hernandez" description={playbookIntro.text}>
+  <header class="cs-hero wrap" style="padding-bottom:32px">
+    <a class="back label" href={link('/')}>← Home</a>
+    <div class="label">{playbookIntro.label}</div>
+    <h1>{playbookIntro.heading}</h1>
+    <p class="lead">{playbookIntro.text}</p>
+  </header>
+  <section class="section wrap"><PlaybookCards /></section>
+</Base>

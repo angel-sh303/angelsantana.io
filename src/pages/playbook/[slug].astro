@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { plays } from '../../data/playbook';
+import { link } from '../../data/link';
+
+export function getStaticPaths() {
+  return plays.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: plays[(i + 1) % plays.length] } }));
+}
+const { p, next } = Astro.props;
+---
+<Base title={`${p.title} · Playbook · Angel Santana Hernandez`} description={p.summary}>
+  <article class="wrap play-page">
+    <header class="play-hero">
+      <a class="back label" href={link('/playbook')}>← Playbook</a>
+      <div class="play-num">{p.num} · {p.title}</div>
+      <h1>{p.rule}</h1>
+      <p class="lead">{p.summary}</p>
+    </header>
+
+    <section class="play-sec">
+      <h2 class="play-h">The problem</h2>
+      <div class="play-prose"><T value={p.problem} /></div>
+    </section>
+
+    <section class="play-sec">
+      <h2 class="play-h">The move</h2>
+      <ol class="move">
+        {p.move.map((m, i) => (
+          <li class={i === p.move.length - 1 ? 'move-last' : ''}>
+            <span class="move-n">{i + 1}</span>
+            <strong>{m.title}</strong>
+            <span>{m.text}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="play-sec">
+      <h2 class="play-h">Why it works</h2>
+      <ul class="play-why">{p.why.map((w) => <T value={w} as="li" />)}</ul>
+    </section>
+
+    <section class="play-sec play-when">
+      <h2 class="play-h">When not to use it</h2>
+      <T value={p.whenNot} />
+    </section>
+
+    <section class="play-sec">
+      <h2 class="play-h">Seen in</h2>
+      <div class="seen">
+        {p.seenIn.map((s) => (
+          <a class="seen-card" href={link(s.href)}>
+            <span class="label">{s.kind}</span>
+            <strong>{s.title}</strong>
+            <span class="seen-text">{s.text}</span>
+            <span class="label">{s.cta} →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <nav class="play-nav" aria-label="More plays">
+      <a href={link('/playbook')}>← All plays</a>
+      <a href={link(`/playbook/${next.slug}`)}>Next: {next.num} · {next.title} →</a>
+    </nav>
+  </article>
+</Base>

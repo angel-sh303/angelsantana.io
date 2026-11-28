@@ -11,4 +11,11 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  // Old /notes pages moved to /playbook.
+  redirects: {
+    '/notes/governance-as-code': '/playbook/governance-as-code',
+    '/notes/shift-left-quality-gates': '/playbook/shift-left-quality-gates',
+    '/notes/model-once-generate-pipelines': '/playbook/model-once-generate-pipelines',
+    '/notes/sandboxed-ai-access': '/playbook/sandboxed-ai-access',
+  },
 });

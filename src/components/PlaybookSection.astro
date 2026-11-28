@@ -1,0 +1,14 @@
+---
+import PlaybookCards from './PlaybookCards.astro';
+import { playbookIntro } from '../data/playbook';
+---
+<section id="playbook" class="section wrap" aria-labelledby="playbook-h">
+  <div class="section-head">
+    <div>
+      <div class="label" style="margin-bottom:8px">{playbookIntro.label}</div>
+      <h2 class="h2" id="playbook-h">{playbookIntro.heading}</h2>
+    </div>
+  </div>
+  <p class="cs-intro" style="margin-top:-8px">{playbookIntro.text}</p>
+  <PlaybookCards />
+</section>

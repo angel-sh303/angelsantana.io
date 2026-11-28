@@ -129,36 +129,6 @@ export const projects = {
   ],
 };
 
-export const notes = [
-  {
-    slug: 'governance-as-code',
-    title: 'Governance as code',
-    teaser: 'Access rules that only change through review',
-    summary:
-      'Access grants, catalog bindings and naming rules live in version control and change only through reviewed pull requests.',
-  },
-  {
-    slug: 'shift-left-quality-gates',
-    title: 'Shift-left quality gates',
-    teaser: 'Catch it in the pull request, not production',
-    summary:
-      'CI checks tags, data-quality rules and secrets before merge, so problems surface in review instead of production.',
-  },
-  {
-    slug: 'model-once-generate-pipelines',
-    title: 'Model once, generate pipelines',
-    teaser: 'One model, every pipeline, checks built in',
-    summary:
-      'A canonical model drives code-generated pipelines, so every dataset inherits lineage and quality checks by default.',
-  },
-  {
-    slug: 'sandboxed-ai-access',
-    title: 'Sandboxed AI access',
-    teaser: 'Letting agents near data, safely',
-    summary:
-      'Agents read governed development data through a dedicated identity and can write only to a quarantined area.',
-  },
-];
 
 export const now = {
   updated: 'November 2026',
