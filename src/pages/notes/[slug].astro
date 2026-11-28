@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { notes } from '../../data/site';
+import { link } from '../../data/link';
+
+export function getStaticPaths() {
+  return notes.map((n) => ({ params: { slug: n.slug }, props: { note: n } }));
+}
+const { note } = Astro.props;
+---
+<Base title={`${note.title} · Angel Santana Hernandez`} description={note.summary}>
+  <article class="article wrap">
+    <a class="back" href={link('/#notes')}>← All notes</a>
+    <div class="label">Notes · platform patterns</div>
+    <h1>{note.title}</h1>
+    <p style="font-size:21px;color:var(--text)">{note.summary}</p>
+    <div class="card" style="font-size:16px">
+      The full write-up is on its way: the problem, the approach, and what I'd do differently.
+    </div>
+  </article>
+</Base>

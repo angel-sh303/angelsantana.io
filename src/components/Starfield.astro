@@ -1,0 +1,28 @@
+---
+// Decorative animated background. Pixel positions are generated once at build time.
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const pixels = Array.from({ length: 28 }, () => ({
+  left: Math.round(3 + rand() * 94),
+  top: Math.round(8 + rand() * 88),
+  delay: (rand() * 12).toFixed(1),
+  dur: (8 + rand() * 9).toFixed(1),
+}));
+const shooting = [
+  { left: 78, top: 6, delay: 0, dur: 7 },
+  { left: 92, top: 38, delay: 3, dur: 9 },
+  { left: 70, top: 70, delay: 5.5, dur: 10 },
+  { left: 85, top: 22, delay: 2, dur: 8 },
+];
+---
+<div class="sky" aria-hidden="true">
+  <div class="st s1"></div>
+  <div class="st s2"></div>
+  <div class="st s3"></div>
+  {pixels.map((p) => (
+    <div class="px" style={`left:${p.left}%;top:${p.top}%;animation-delay:-${p.delay}s;animation-duration:${p.dur}s`}></div>
+  ))}
+  {shooting.map((s) => (
+    <div class="shoot" style={`left:${s.left}%;top:${s.top}%;animation-delay:${s.delay}s;animation-duration:${s.dur}s`}></div>
+  ))}
+</div>

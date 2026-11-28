@@ -1,0 +1,8 @@
+---
+import { person } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer wrap">
+  <span>© {year} {person.name}</span>
+  <span>Built with Astro · hosted on GitHub Pages</span>
+</footer>

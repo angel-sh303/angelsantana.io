@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { now } from '../data/site';
+import { link } from '../data/link';
+---
+<Base title="Now · Angel Santana Hernandez" description="What Angel Santana Hernandez is focused on right now.">
+  <article class="article wrap">
+    <a class="back" href={link('/')}>← Home</a>
+    <h1>Now</h1>
+    <p class="muted">What I'm focused on this month. Updated {now.updated}.</p>
+    <ul class="now-list" style="font-size:18px;gap:14px">
+      {now.items.map((it) => <li><strong>{it.label}:</strong> {it.text}</li>)}
+    </ul>
+    <p class="muted" style="font-size:15px">This is a <a href="https://nownownow.com/about">now page</a>: a short snapshot of what has my attention, rewritten whenever things change.</p>
+  </article>
+</Base>

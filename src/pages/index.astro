@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  person, links, about, offTheClock, employer, featuredRole, otherRoles, earlier,
+  project, notes, now, toolbox, contact,
+} from '../data/site';
+import { link } from '../data/link';
+const initials = person.name.split(' ').slice(0, 2).map((w) => w[0]).join('');
+---
+<Base>
+  <header class="hero wrap">
+    <div class="hero-main">
+      <h1>Hey, I'm Angel.</h1>
+      <div class="role">{person.role}</div>
+      <p class="tagline">{person.tagline}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#work">View my work</a>
+        <a class="btn" href={link(`/${person.resume}`)}>Resume</a>
+        <a class="btn" href={links.github}>GitHub</a>
+        <a class="btn" href={links.linkedin}>LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      {person.headshot
+        ? <img class="avatar" src={link(`/${person.headshot}`)} alt={`Photo of ${person.name}`} width="260" height="260" />
+        : <div class="avatar" role="img" aria-label={`${person.name} initials`}>{initials}</div>}
+    </div>
+  </header>
+
+  <section id="about" class="section wrap">
+    <div class="card card--lg about">
+      <div class="about-text">
+        <h2>A bit about me</h2>
+        {about.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="otc">
+        <h3>Off the clock</h3>
+        <p>{offTheClock.text}</p>
+        <div class="photos">
+          {offTheClock.photos.map((ph) =>
+            ph.src
+              ? <img class="photo" src={link(`/${ph.src}`)} alt={ph.alt} loading="lazy" />
+              : <div class="photo">[Photo: {ph.label}]</div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="section wrap">
+    <div class="section-head">
+      <h2 class="h2">What I do</h2>
+      <span class="muted">{employer.name} · {employer.dates}</span>
+    </div>
+    <article class="feature">
+      <div class="label">{featuredRole.label}</div>
+      <h3>{featuredRole.title}</h3>
+      <ul class="feature-points">
+        {featuredRole.points.map((pt) => <li>{pt}</li>)}
+      </ul>
+    </article>
+    <div class="roles">
+      {otherRoles.map((r) => (
+        <article class="card">
+          <div class="label">{r.label}</div>
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+        </article>
+      ))}
+    </div>
+    <p class="earlier">{earlier}</p>
+  </section>
+
+  <section id="project" class="section wrap">
+    <div class="project">
+      <div class="project-main">
+        <div class="label">{project.label}</div>
+        <h2>{project.title}</h2>
+        <p>{project.text}</p>
+        <span class="label">{project.cta} →</span>
+      </div>
+      <ol class="steps">
+        {project.steps.map((s, i) => <li>{i + 1} · {s}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section id="notes" class="section wrap">
+    <div class="section-head"><h2 class="h2">Notes</h2></div>
+    <div class="note-list">
+      {notes.map((n) => (
+        <a class="note-row" href={link(`/notes/${n.slug}`)}>
+          <span class="note-title">{n.title}</span>
+          <span class="muted">{n.teaser} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="now" class="section wrap">
+    <div class="duo">
+      <div class="card">
+        <div class="section-head" style="margin:0">
+          <h3>Now</h3><span class="muted" style="font-size:13px">Updated {now.updated}</span>
+        </div>
+        <ul class="now-list">
+          {now.items.map((it) => <li><strong>{it.label}:</strong> {it.text}</li>)}
+        </ul>
+        <a class="label" href={link('/now')}>More on the /now page →</a>
+      </div>
+      <div class="card">
+        <h3>Toolbox</h3>
+        <ul class="chips">{toolbox.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section wrap" style="padding-bottom:72px">
+    <div class="contact">
+      <h2>{contact.heading}</h2>
+      <p>{contact.text}</p>
+      <a class="btn" href={`mailto:${person.email}`}>{person.email}</a>
+      <div class="contact-links">
+        <a href={links.github}>GitHub</a>
+        <a href={links.linkedin}>LinkedIn</a>
+        <a href={links.youtube}>YouTube</a>
+      </div>
+    </div>
+  </section>
+</Base>
