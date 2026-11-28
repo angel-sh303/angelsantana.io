@@ -67,16 +67,46 @@ export const otherRoles = [
 export const earlier =
   'Earlier: co-founder and software lead at a legal-tech startup (2017 – 2021) · B.S. Computer Science and M.S. Business Analytics, CU Boulder';
 
-export const project = {
-  label: 'Side project · Nov 2026 – present',
-  title: '305 Report: a $6-a-month media pipeline on Azure',
-  text: 'A GTA VI clips channel that runs itself: it finds trending Twitch moments, renders captioned vertical Shorts, and publishes them to TikTok and YouTube. Terraform, GitHub Actions with OIDC, and a queue-driven worker that scales to zero.',
-  steps: ['Discover trending clips', 'Snapshot to the lake', 'Render with captions', 'Publish to TikTok + YouTube'],
-  cta: 'Read the case study',
-  href: '/projects/305-report',
-  channels: [
-    { label: 'YouTube', href: 'https://www.youtube.com/@305Report/shorts' },
-    { label: 'TikTok', href: 'https://www.tiktok.com/@305report' },
+// Projects section on the home page: one spotlight + a short list.
+export const projects = {
+  heading: "What I'm building",
+  spotlight: {
+    label: 'Project spotlight · Live since Nov 2026',
+    title: '305 Report',
+    text: "I love gaming, so when GTA VI launched I built a clips channel that runs itself: it finds the moments blowing up on Twitch, renders captioned Shorts, and posts them to TikTok and YouTube.",
+    cta: 'Read the case study',
+    href: '/projects/305-report',
+    channels: [
+      { label: 'YouTube', href: 'https://www.youtube.com/@305Report/shorts' },
+      { label: 'TikTok', href: 'https://www.tiktok.com/@305report' },
+    ],
+    // Stats come from src/data/pipeline.ts (intro.stats).
+  },
+  more: [
+    {
+      name: 'angelsantana.io',
+      text: 'This site. Light and graphite themes, a CSS-only starfield that respects reduced motion, and every page built to static HTML.',
+      tags: ['Astro', 'CSS', 'GitHub Actions'],
+      year: '2026',
+      href: 'https://github.com/angel-sh303/angelsantana.io',
+      linkLabel: 'Code',
+    },
+    {
+      name: 'Phishing URL classifier',
+      text: 'Flags phishing links from the URL alone, with 88% accuracy on about 24,000 test URLs. Containerized and served as a web app.',
+      tags: ['scikit-learn', 'Docker', 'Streamlit'],
+      year: '2022',
+      href: 'https://github.com/iamAngelSH/phishing_url',
+      linkLabel: 'Code',
+    },
+    {
+      name: 'Stock price predictor',
+      text: 'Pulls market data from Yahoo Finance and forecasts prices with support vector regression, in an app anyone can explore.',
+      tags: ['scikit-learn', 'yfinance', 'Streamlit'],
+      year: '2022',
+      href: 'https://github.com/iamAngelSH/streamlit_stockPrice',
+      linkLabel: 'Code',
+    },
   ],
 };
 

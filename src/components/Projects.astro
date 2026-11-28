@@ -1,0 +1,53 @@
+---
+// Home page projects: a spotlight for 305 Report plus a short "More projects" list.
+import { projects } from '../data/site';
+import { intro } from '../data/pipeline';
+import { link } from '../data/link';
+const s = projects.spotlight;
+---
+<section id="projects" class="section wrap" aria-labelledby="projects-h">
+  <div class="section-head">
+    <div>
+      <div class="label" style="margin-bottom:8px">Projects</div>
+      <h2 class="h2" id="projects-h">{projects.heading}</h2>
+    </div>
+  </div>
+
+  <article class="spot">
+    <div class="spot-top">
+      <div class="spot-main">
+        <div class="label">{s.label}</div>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+      </div>
+      <div class="spot-actions">
+        <a class="btn spot-btn" href={link(s.href)}>{s.cta}</a>
+        <div class="spot-ch">
+          {s.channels.map((c) => <a class="btn spot-ghost" href={c.href} target="_blank" rel="noopener">{c.label} ↗</a>)}
+        </div>
+      </div>
+    </div>
+    <dl class="spot-stats">
+      {intro.stats.map((st) => <div><dt>{st.label}</dt><dd>{st.value}</dd></div>)}
+    </dl>
+  </article>
+
+  <div class="more">
+    <div class="more-h">More projects</div>
+    <ul class="more-list">
+      {projects.more.map((p) => (
+        <li class="more-row">
+          <div class="more-name">
+            <h3>{p.name}</h3>
+            <span class="muted">{p.year}</span>
+          </div>
+          <div class="more-body">
+            <p>{p.text}</p>
+            <ul class="more-tags" aria-label="Tech">{p.tags.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <a class="more-link" href={p.href} target="_blank" rel="noopener" aria-label={`${p.name} ${p.linkLabel}`}>{p.linkLabel} ↗</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

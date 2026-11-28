@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Story from '../components/Story.astro';
+import Projects from '../components/Projects.astro';
 import {
   person, links, about, offTheClock,
-  project, notes, now, toolbox, contact,
+  notes, now, toolbox, contact,
 } from '../data/site';
 import { link } from '../data/link';
 const initials = person.name.split(' ').slice(0, 2).map((w) => w[0]).join('');
@@ -50,22 +51,7 @@ const initials = person.name.split(' ').slice(0, 2).map((w) => w[0]).join('');
 
   <Story />
 
-  <section id="project" class="section wrap">
-    <div class="project">
-      <div class="project-main">
-        <div class="label">{project.label}</div>
-        <h2>{project.title}</h2>
-        <p>{project.text}</p>
-        <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center">
-          <a class="label" href={link(project.href)}>{project.cta} →</a>
-          {project.channels.map((c) => <a class="label" href={c.href} target="_blank" rel="noopener">{c.label} ↗</a>)}
-        </div>
-      </div>
-      <ol class="steps">
-        {project.steps.map((s, i) => <li>{i + 1} · {s}</li>)}
-      </ol>
-    </div>
-  </section>
+  <Projects />
 
   <section id="notes" class="section wrap">
     <div class="section-head"><h2 class="h2">Notes</h2></div>
