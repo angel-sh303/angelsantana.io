@@ -25,7 +25,9 @@ npm run build    # outputs to dist/
 - The toggle remembers each visitor's choice; first visits follow the system setting.
 - The space background (`src/components/Starfield.astro`) is pure CSS and switches off for visitors who prefer reduced motion.
 
-## Connecting angelsantana.io (do this last)
+## Custom domain (connected Nov 2026)
+
+The site is served at https://angelsantana.io. For reference, the setup was:
 
 1. In the old `iamAngelSH` site repo: Settings → Pages → remove the custom domain, then archive the repo.
 2. GitHub → your profile Settings → Pages → **Add a domain** `angelsantana.io`, and add the TXT record it gives you at Squarespace to verify it.

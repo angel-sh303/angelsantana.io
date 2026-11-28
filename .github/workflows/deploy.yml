@@ -15,11 +15,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Until the custom domain is connected, the site lives at
-  # https://angel-sh303.github.io/angelsantana.io/ and needs this base path.
-  # After the domain switch: delete BASE_PATH and set SITE_URL to https://angelsantana.io
-  BASE_PATH: /angelsantana.io
-  SITE_URL: https://angel-sh303.github.io
+  # Served from the custom domain at the root. To host under
+  # https://angel-sh303.github.io/angelsantana.io/ instead, add BASE_PATH: /angelsantana.io
+  SITE_URL: https://angelsantana.io
 
 jobs:
   build:
