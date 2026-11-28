@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Projects from '../../components/Projects.astro';
+import { projects } from '../../data/site';
+import { link } from '../../data/link';
+---
+<Base title="Projects · Angel Santana Hernandez" description="Side projects by Angel Santana Hernandez: 305 Report, this site, and machine learning projects from business school.">
+  <header class="cs-hero wrap" style="padding-bottom:32px">
+    <a class="back label" href={link('/')}>← Home</a>
+    <div class="label">Projects</div>
+    <h1>{projects.heading}</h1>
+    <p class="lead">Side projects are where I learn a tool properly, by running it for real. Each one has a case study with the details.</p>
+  </header>
+  <Projects page />
+</Base>

@@ -12,7 +12,7 @@ const { p } = Astro.props;
 ---
 <Base title={`${p.name} · Angel Santana Hernandez`} description={p.text}>
   <header class="cs-hero wrap">
-    <a class="back label" href={link('/#projects')}>← All projects</a>
+    <a class="back label" href={link('/projects')}>← All projects</a>
     <div class="label">Project · {p.year}</div>
     <h1>{p.name}</h1>
     <p class="lead">{p.text}</p>

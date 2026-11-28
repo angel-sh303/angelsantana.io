@@ -3,15 +3,20 @@
 import { projects } from '../data/site';
 import { intro } from '../data/pipeline';
 import { link } from '../data/link';
+interface Props { page?: boolean }
+const { page = false } = Astro.props;
 const s = projects.spotlight;
 ---
-<section id="projects" class="section wrap" aria-labelledby="projects-h">
-  <div class="section-head">
-    <div>
-      <div class="label" style="margin-bottom:8px">Projects</div>
-      <h2 class="h2" id="projects-h">{projects.heading}</h2>
+<section id={page ? 'all-projects' : 'projects'} class="section wrap" aria-labelledby={page ? undefined : 'projects-h'} aria-label={page ? 'All projects' : undefined}>
+  {!page && (
+    <div class="section-head">
+      <div>
+        <div class="label" style="margin-bottom:8px">Projects</div>
+        <h2 class="h2" id="projects-h">{projects.heading}</h2>
+      </div>
+      <a class="label" href={link('/projects')}>All projects →</a>
     </div>
-  </div>
+  )}
 
   <article class="spot">
     <div class="spot-top">
