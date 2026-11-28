@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Story from '../components/Story.astro';
 import {
-  person, links, about, offTheClock, employer, featuredRole, otherRoles, earlier,
+  person, links, about, offTheClock,
   project, notes, now, toolbox, contact,
 } from '../data/site';
 import { link } from '../data/link';
@@ -47,29 +48,7 @@ const initials = person.name.split(' ').slice(0, 2).map((w) => w[0]).join('');
     </div>
   </section>
 
-  <section id="work" class="section wrap">
-    <div class="section-head">
-      <h2 class="h2">What I do</h2>
-      <span class="muted">{employer.name} · {employer.dates}</span>
-    </div>
-    <article class="feature">
-      <div class="label">{featuredRole.label}</div>
-      <h3>{featuredRole.title}</h3>
-      <ul class="feature-points">
-        {featuredRole.points.map((pt) => <li>{pt}</li>)}
-      </ul>
-    </article>
-    <div class="roles">
-      {otherRoles.map((r) => (
-        <article class="card">
-          <div class="label">{r.label}</div>
-          <h3>{r.title}</h3>
-          <p>{r.text}</p>
-        </article>
-      ))}
-    </div>
-    <p class="earlier">{earlier}</p>
-  </section>
+  <Story />
 
   <section id="project" class="section wrap">
     <div class="project">

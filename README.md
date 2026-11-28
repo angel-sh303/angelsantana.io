@@ -4,7 +4,9 @@ Personal site of Angel Santana Hernandez. Built with [Astro](https://astro.build
 
 ## Editing content
 
-All copy lives in **`src/data/site.ts`**: bio, experience, project, notes, now, toolbox and contact. Change it there, push, and the site redeploys.
+The work story (home page "The story so far" and the **/work** page) lives in **`src/data/work.ts`**. Anything written as `soon('...')` shows on the site as a soft "Coming soon" note; replace the whole `soon(...)` with a plain string once you have the real text. Search the file for `soon(` to find them all.
+
+Most other copy lives in **`src/data/site.ts`**: bio, experience, project, notes, now, toolbox and contact. Change it there, push, and the site redeploys.
 
 - **Headshot:** add a square photo at `public/headshot.jpg`, then set `person.headshot = 'headshot.jpg'`.
 - **Off the clock photos:** add images under `public/photos/` and set each `src` in `offTheClock.photos`.

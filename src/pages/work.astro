@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import { chapters, engagements, throughLine } from '../data/work';
+import { person } from '../data/site';
+import { link } from '../data/link';
+---
+<Base title="Work · Angel Santana Hernandez" description="From engineering school to founder to business school to data platform engineering: the full story of how Angel Santana Hernandez got here.">
+  <header class="cs-hero wrap" style="padding-bottom:32px">
+    <a class="back label" href={link('/#work')}>← Home</a>
+    <div class="label">Work</div>
+    <h1>From no laptop to data platforms.</h1>
+    <p class="lead">Four chapters: engineering school, a startup, business school, and consulting. Each one taught me something the next one needed.</p>
+  </header>
+
+  <div class="wrap work-layout">
+    <nav class="work-nav" aria-label="Chapters">
+      <ol>
+        {chapters.map((c) => (
+          <li><a href={`#${c.id}`}><span class="work-nav-k">{c.years}</span>{c.title}</a></li>
+        ))}
+        <li><a href="#through-line"><span class="work-nav-k">Now</span>The through-line</a></li>
+      </ol>
+    </nav>
+
+    <div class="work-main">
+      {chapters.map((c) => (
+        <section id={c.id} class="chapter" aria-labelledby={`${c.id}-h`}>
+          <div class="label">{c.kicker} · {c.years}</div>
+          <h2 id={`${c.id}-h`}>{c.title}</h2>
+          <p class="chapter-place">{c.place}</p>
+          <div class="chapter-body">
+            {c.body.map((t) => <T value={t} />)}
+          </div>
+
+          {c.projects && (
+            <div class="chapter-projects">
+              {c.projects.map((p) => (
+                <article class="card">
+                  <h3>{p.name}</h3>
+                  <p>{p.text}</p>
+                  <ul class="chips">{p.tags.map((t) => <li>{t}</li>)}</ul>
+                  <a class="label" href={p.href} target="_blank" rel="noopener">View on GitHub ↗</a>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {c.id === 'g2m' && (
+            <div class="engagements">
+              {engagements.map((e) => (
+                <article class="engagement" id={`g2m-${e.id}`}>
+                  <div class="engagement-head">
+                    <div>
+                      <div class="label">{e.dates} · {e.client}</div>
+                      <h3>{e.role}</h3>
+                    </div>
+                  </div>
+                  <dl class="engagement-grid">
+                    <div><dt>The situation</dt><dd>{e.situation}</dd></div>
+                    <div><dt>My role</dt><dd>{e.myRole}</dd></div>
+                    <div class="span2"><dt>What I built</dt><dd><ul>{e.built.map((b) => <li>{b}</li>)}</ul></dd></div>
+                    <div><dt>Impact</dt><dd><ul>{e.impact.map((b) => <li>{b}</li>)}</ul></dd></div>
+                    <div><dt>Working with leadership</dt><dd><T value={e.leadership} /></dd></div>
+                  </dl>
+                  <ul class="chips">{e.stack.map((t) => <li>{t}</li>)}</ul>
+                </article>
+              ))}
+              <p class="muted" style="font-size:15px">Client names are left out on purpose. The patterns behind this work are written up in my <a href={link('/#notes')}>notes</a>.</p>
+            </div>
+          )}
+
+          {c.footnotes.length > 0 && (
+            <aside class="footnotes" aria-label="Also during this time">
+              <div class="footnotes-h">Also during this time</div>
+              {c.footnotes.map((f) => (
+                <div class="footnote">
+                  <strong>{f.role}</strong> <span class="muted">· {f.dates}</span>
+                  <T value={f.text} />
+                </div>
+              ))}
+            </aside>
+          )}
+        </section>
+      ))}
+
+      <section id="through-line" class="chapter through" aria-labelledby="tl-h">
+        <h2 id="tl-h">{throughLine.heading}</h2>
+        <div class="chapter-body">{throughLine.text.map((t) => <T value={t} />)}</div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={link('/resume.pdf')}>Resume</a>
+          <a class="btn" href={`mailto:${person.email}`}>Email me</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

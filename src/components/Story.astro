@@ -1,0 +1,33 @@
+---
+// Home page: the four-chapter story, linking to /work.
+import { story, chapters } from '../data/work';
+import { link } from '../data/link';
+---
+<section id="work" class="section wrap" aria-labelledby="story-h">
+  <div class="section-head">
+    <h2 class="h2" id="story-h">{story.heading}</h2>
+    <a class="label" href={link('/work')}>{story.cta} →</a>
+  </div>
+  <p class="cs-intro" style="margin-top:-8px">{story.intro}</p>
+  <ol class="story">
+    {chapters.map((c, i) => (
+      <li class={`story-card${i === chapters.length - 1 ? ' story-card--now' : ''}`}>
+        <div class="story-top"><span class="story-dot" aria-hidden="true"></span><span class="label">{c.years}</span></div>
+        <h3>{c.title}</h3>
+        <p class="story-place">{c.place}</p>
+        <p class="story-sum">{c.summary}</p>
+        {c.steps && (
+          <ol class="story-steps" aria-label="Progression">
+            {c.steps.map((s) => <li>{s}</li>)}
+          </ol>
+        )}
+        <span class="story-take">{c.takeaway}</span>
+        <a class="story-link" href={link(`/work#${c.id}`)} aria-label={`Read more about ${c.title}`}>Read more →</a>
+      </li>
+    ))}
+  </ol>
+  <div class="btn-row" style="margin-top:24px">
+    <a class="btn btn--primary" href={link('/work')}>{story.cta}</a>
+    <a class="btn" href={link('/resume.pdf')}>Resume</a>
+  </div>
+</section>

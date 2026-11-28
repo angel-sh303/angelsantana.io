@@ -1,0 +1,10 @@
+---
+// Renders a Text value: a plain string, or a soft "coming soon" placeholder from soon().
+import type { Text } from '../data/work';
+interface Props { value: Text; as?: 'p' | 'span' | 'li'; }
+const { value, as: Tag = 'p' } = Astro.props;
+const isSoon = typeof value === 'object' && value !== null && 'placeholder' in value;
+---
+{isSoon
+  ? <Tag class="soon"><span class="soon-badge">Coming soon</span>{(value as { text: string }).text}</Tag>
+  : <Tag>{value as string}</Tag>}
