@@ -128,7 +128,7 @@ export const guardrails = [
 
 export const roadmap = [
   { phase: 'Phase 0', title: 'Foundations', text: 'Terraform, OIDC, CI/CD and the bronze lake.', status: 'done' },
-  { phase: 'Phase 1', title: 'Lift and restore', text: 'Move the laptop prototype to Azure and retire the laptop.', status: 'now' },
+  { phase: 'Phase 1', title: 'Lift and restore', text: 'Move the laptop prototype to Azure and retire the laptop.', status: 'done' },
   { phase: 'Phase 2', title: 'Data platform', text: 'dbt + DuckDB silver and gold layers, and live metrics on this page.', status: 'next' },
   { phase: 'Phase 3', title: 'Experiments', text: "A/B test the streamer's own title against an AI-written hook.", status: 'later' },
 ];
