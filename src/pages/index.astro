@@ -77,7 +77,10 @@ const initials = person.name.split(' ').slice(0, 2).map((w) => w[0]).join('');
         <div class="label">{project.label}</div>
         <h2>{project.title}</h2>
         <p>{project.text}</p>
-        <a class="label" href={link(project.href)}>{project.cta} →</a>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center">
+          <a class="label" href={link(project.href)}>{project.cta} →</a>
+          {project.channels.map((c) => <a class="label" href={c.href} target="_blank" rel="noopener">{c.label} ↗</a>)}
+        </div>
       </div>
       <ol class="steps">
         {project.steps.map((s, i) => <li>{i + 1} · {s}</li>)}

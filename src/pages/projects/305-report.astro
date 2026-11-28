@@ -13,6 +13,9 @@ const pill = { done: 'Done', now: 'In progress', next: 'Next', later: 'Later' } 
     <div class="label">{intro.label}</div>
     <h1>{intro.title}</h1>
     <p class="lead">{intro.lead}</p>
+    <div class="btn-row">
+      {intro.channels.map((c, i) => <a class={i === 0 ? 'btn btn--primary' : 'btn'} href={c.href} target="_blank" rel="noopener">{c.label} ↗</a>)}
+    </div>
     <div class="cs-stats">
       {intro.stats.map((s) => <div class="cs-stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
     </div>

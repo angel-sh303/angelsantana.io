@@ -11,6 +11,10 @@ export const intro = {
     { value: '5', label: 'serverless workloads' },
     { value: '48k', label: 'records backfilled to the lake' },
   ],
+  channels: [
+    { label: 'Watch on YouTube', href: 'https://www.youtube.com/@305Report/shorts' },
+    { label: 'Watch on TikTok', href: 'https://www.tiktok.com/@305report' },
+  ],
   stack: ['Azure Container Apps', 'KEDA', 'Blob Storage', 'Table Storage', 'Key Vault', 'Terraform', 'GitHub Actions + OIDC', 'Python', 'faster-whisper', 'ffmpeg'],
 };
 

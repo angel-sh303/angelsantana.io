@@ -74,6 +74,10 @@ export const project = {
   steps: ['Discover trending clips', 'Snapshot to the lake', 'Render with captions', 'Publish to TikTok + YouTube'],
   cta: 'Read the case study',
   href: '/projects/305-report',
+  channels: [
+    { label: 'YouTube', href: 'https://www.youtube.com/@305Report/shorts' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/@305report' },
+  ],
 };
 
 export const notes = [
