@@ -527,7 +527,8 @@ img { max-width: 100%; display: block; }
 .globe.dragging { cursor: grabbing; }
 .globe-sphere { fill: color-mix(in srgb, var(--feature) 70%, var(--feature-label) 12%); stroke: var(--feature-line); stroke-width: 1.5; }
 .globe-grat { fill: none; stroke: var(--feature-line); stroke-width: .6; opacity: .7; }
-.globe-land path { fill: color-mix(in srgb, var(--feature-label) 38%, var(--feature)); stroke: var(--feature); stroke-width: .5; }
+.globe-land { fill: color-mix(in srgb, var(--feature-label) 38%, var(--feature)); }
+.globe-borders { fill: none; stroke: var(--feature); stroke-width: .6; }
 .pin-dot { fill: var(--feature-text); stroke: var(--feature); stroke-width: 1.5; }
 .pin--home .pin-dot { fill: var(--feature-label); }
 .pin-ring { fill: none; stroke: var(--feature-label); stroke-width: 2; opacity: .55; }
@@ -557,4 +558,29 @@ img { max-width: 100%; display: block; }
   .about-jump { overflow-x: auto; flex-wrap: nowrap; white-space: nowrap; }
 }
 :root[data-theme='dark'] .globe-sphere { fill: color-mix(in srgb, var(--feature-text) 6%, var(--feature)); }
-:root[data-theme='dark'] .globe-land path { fill: color-mix(in srgb, var(--feature-text) 24%, var(--feature)); }
+:root[data-theme='dark'] .globe-land { fill: color-mix(in srgb, var(--feature-text) 24%, var(--feature)); }
+
+/* Globe zoom states */
+.globe-wrap[data-view='world'] .when-zoom, .globe-wrap[data-view='zoom'] .when-world { display: none; }
+.pin { cursor: pointer; }
+.pin-label { font: 600 12px Inter, sans-serif; fill: var(--feature-text); paint-order: stroke; stroke: var(--feature); stroke-width: 4px; stroke-linejoin: round; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.pin--in .pin-label { opacity: 1; }
+.pin--in .pin-dot { fill: var(--feature-label); }
+.pin--out { opacity: .35; }
+.pin--active .pin-dot { r: 7px; stroke-width: 2.5px; }
+.pin--active .pin-label { font-size: 13.5px; }
+.g-detail[hidden], .g-world[hidden] { display: none; }
+.g-detail { display: flex; flex-direction: column; gap: 16px; }
+.g-back { align-self: flex-start; background: none; border: 1px solid var(--feature-line); color: var(--feature-text); border-radius: 999px; padding: 9px 16px; min-height: 40px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.g-back:hover { border-color: var(--feature-label); }
+.g-detail-head { display: flex; flex-direction: column; gap: 6px; }
+.g-detail-head .mini-label { color: var(--feature-label); }
+.g-detail-head h3 { font-size: 30px; }
+.g-memory { font-size: 15px; line-height: 1.6; color: var(--feature-body); font-style: italic; }
+.g-stops { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; border-top: 1px solid var(--feature-line); }
+.g-stop { width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--feature-line); color: var(--feature-text); font: inherit; padding: 11px 4px; cursor: pointer; min-height: 44px; }
+.g-stop:hover, .g-stop--active { background: color-mix(in srgb, var(--feature-label) 10%, transparent); }
+.g-stop--active .trip-dot { background: var(--feature-label); }
+.g-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.g-nav button { background: none; border: 0; color: var(--feature-label); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; padding: 6px 0; }
+.pin--nolabel .pin-label { opacity: 0 !important; }

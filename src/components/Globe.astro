@@ -1,97 +1,175 @@
 ---
 // Interactive globe of places visited. Data: src/data/about.ts (places.trips).
+// World view spins; selecting a place zooms in, labels its stops and shows the details.
 import { places } from '../data/about';
 
 const trips = places.trips;
-const pins = trips.flatMap((t, ti) => t.stops.map((s) => ({ ...s, trip: ti, home: !!t.home })));
+const pins = trips.flatMap((t, ti) => t.stops.map((s, si) => ({ ...s, trip: ti, stop: si, home: !!t.home })));
 const countries = new Set(trips.map((t) => t.country)).size;
 const states = new Set(trips.filter((t) => t.usState).map((t) => t.usState)).size;
-const data = JSON.stringify({ pins, trips: trips.map((t) => ({ lat: t.stops[0].lat, lng: t.stops[0].lng })) });
+const data = JSON.stringify({ pins, trips: trips.map((t) => ({ stops: t.stops.map((s) => [s.lng, s.lat]) })) });
 ---
-<div class="globe-wrap">
+<div class="globe-wrap" data-view="world">
   <div class="globe-box">
     <svg class="globe" viewBox="0 0 440 440" role="img" aria-label={`Globe with ${pins.length} places I have visited`}>
-      <circle class="globe-sphere" cx="220" cy="220" r="210"></circle>
-      <path class="globe-grat" d=""></path>
-      <g class="globe-land"></g>
-      <g class="globe-pins"></g>
+      <defs><clipPath id="globe-clip"><rect x="0" y="0" width="440" height="440" rx="24"></rect></clipPath></defs>
+      <g clip-path="url(#globe-clip)">
+        <path class="globe-sphere" d=""></path>
+        <path class="globe-grat" d=""></path>
+        <path class="globe-land" d=""></path>
+        <path class="globe-borders" d=""></path>
+        <g class="globe-pins"></g>
+      </g>
     </svg>
-    <p class="globe-hint">Drag to spin</p>
+    <p class="globe-hint"><span class="when-world">Drag to spin · select a place to zoom in</span><span class="when-zoom">Drag to look around</span></p>
   </div>
+
   <div class="globe-side">
-    <dl class="globe-stats">
-      <div><dd>{countries}</dd><dt>countries</dt></div>
-      <div><dd>{states}</dd><dt>US states</dt></div>
-      <div><dd>{pins.length}</dd><dt>places pinned</dt></div>
-    </dl>
-    <ul class="trip-list">
-      {trips.map((t, i) => (
-        <li>
-          <button type="button" class={`trip${t.home ? ' trip--home' : ''}`} data-trip={i}>
-            <span class="trip-dot" aria-hidden="true"></span>
-            <span class="trip-main">
-              <strong>{t.place}</strong>
-              {t.stops.length > 1 && <span class="trip-stops">{t.stops.map((s) => s.name).join(' · ')}</span>}
-              {t.memory && <span class="trip-memory">{t.memory}</span>}
-            </span>
-            {t.when && <span class="trip-when">{t.when}</span>}
-          </button>
-        </li>
-      ))}
-    </ul>
-    <p class="globe-note">Select a place to spin the globe to it.</p>
+    <div class="g-world">
+      <dl class="globe-stats">
+        <div><dd>{countries}</dd><dt>countries</dt></div>
+        <div><dd>{states}</dd><dt>US states</dt></div>
+        <div><dd>{pins.length}</dd><dt>places pinned</dt></div>
+      </dl>
+      <ul class="trip-list">
+        {trips.map((t, i) => (
+          <li>
+            <button type="button" class={`trip${t.home ? ' trip--home' : ''}`} data-trip={i}>
+              <span class="trip-dot" aria-hidden="true"></span>
+              <span class="trip-main">
+                <strong>{t.place}</strong>
+                {t.stops.length > 1 && <span class="trip-stops">{t.stops.map((s) => s.name).join(' · ')}</span>}
+              </span>
+              {t.when && <span class="trip-when">{t.when}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {trips.map((t, i) => (
+      <div class="g-detail" data-detail={i} hidden>
+        <button type="button" class="g-back">← Whole world</button>
+        <div class="g-detail-head">
+          <span class="mini-label">{t.when ?? t.country}</span>
+          <h3>{t.place}</h3>
+          {t.memory && <p class="g-memory">{t.memory}</p>}
+        </div>
+        <ul class="g-stops">
+          {t.stops.map((s, si) => (
+            <li>
+              <button type="button" class="g-stop" data-trip={i} data-stop={si}>
+                <span class="trip-dot" aria-hidden="true"></span>
+                <span class="trip-main">
+                  <strong>{s.name}</strong>
+                  {s.detail && <span class="trip-stops">{s.detail}</span>}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div class="g-nav">
+          <button type="button" class="g-prev" data-go={(i - 1 + trips.length) % trips.length}>← {trips[(i - 1 + trips.length) % trips.length].place}</button>
+          <button type="button" class="g-next" data-go={(i + 1) % trips.length}>{trips[(i + 1) % trips.length].place} →</button>
+        </div>
+      </div>
+    ))}
   </div>
 </div>
 <script type="application/json" id="globe-data" set:html={data}></script>
 
 <script>
-  import { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoInterpolate } from 'd3-geo';
-  import { feature } from 'topojson-client';
-  import world from 'world-atlas/countries-110m.json';
+  import { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoInterpolate, geoCentroid } from 'd3-geo';
+  import { feature, mesh } from 'topojson-client';
+  import world110 from 'world-atlas/countries-110m.json';
 
+  const wrap = document.querySelector<HTMLElement>('.globe-wrap');
   const svg = document.querySelector<SVGSVGElement>('.globe');
-  if (svg) {
+  if (wrap && svg) {
     const { pins, trips } = JSON.parse(document.getElementById('globe-data')!.textContent || '{}');
-    const R = 210, C = 220;
-    const proj = geoOrthographic().scale(R).translate([C, C]).clipAngle(90).rotate([95, -30]);
+    const C = 220, R = 205, MAXK = 40;
+    const proj = geoOrthographic().scale(R).translate([C, C]).clipAngle(90).rotate([95, -30]).precision(0.3);
     const path = geoPath(proj);
-    const land = feature(world as any, (world as any).objects.countries) as any;
     const NS = 'http://www.w3.org/2000/svg';
-    const landG = svg.querySelector('.globe-land')!;
-    const pinG = svg.querySelector('.globe-pins')!;
-    const grat = svg.querySelector('.globe-grat')!;
-    const countryEls = land.features.map(() => { const p = document.createElementNS(NS, 'path'); landG.appendChild(p); return p; });
+    const $ = (s: string) => svg.querySelector(s)!;
+    const sphereEl = $('.globe-sphere'), gratEl = $('.globe-grat'), landEl = $('.globe-land'), borderEl = $('.globe-borders'), pinG = $('.globe-pins');
+
+    const toMap = (w: any) => ({ land: feature(w, w.objects.countries) as any, borders: mesh(w, w.objects.countries, (a: any, b: any) => a !== b) });
+    let map = toMap(world110 as any);
+    let detailed: Promise<void> | null = null;
+    const loadDetailed = () => detailed ??= import('world-atlas/countries-50m.json').then((m: any) => {
+      map = toMap(m.default ?? m);
+      draw();
+    }).catch(() => {});
+
     const pinEls = pins.map((p: any) => {
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', p.home ? 'pin pin--home' : 'pin');
       const ring = document.createElementNS(NS, 'circle'); ring.setAttribute('r', p.home ? '11' : '0'); ring.setAttribute('class', 'pin-ring');
-      const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', p.home ? '6' : '4.2'); dot.setAttribute('class', 'pin-dot');
+      const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', p.home ? '6' : '4.5'); dot.setAttribute('class', 'pin-dot');
+      const label = document.createElementNS(NS, 'text'); label.setAttribute('class', 'pin-label'); label.setAttribute('x', '9'); label.setAttribute('y', '4'); label.textContent = p.name;
       const t = document.createElementNS(NS, 'title'); t.textContent = p.name;
-      g.append(ring, dot, t); pinG.appendChild(g); return g;
+      g.append(ring, dot, label, t); pinG.appendChild(g);
+      g.addEventListener('click', (e) => { e.stopPropagation(); if (selTrip === p.trip) selectStop(p.trip, p.stop); else selectTrip(p.trip); });
+      return g;
     });
-    let active = -1;
+
+    let selTrip = -1, selStop = -1;
     function draw() {
-      grat.setAttribute('d', path(geoGraticule10()) || '');
-      land.features.forEach((f: any, i: number) => countryEls[i].setAttribute('d', path(f) || ''));
+      const k = proj.scale() / R;
+      sphereEl.setAttribute('d', path({ type: 'Sphere' } as any) || '');
+      gratEl.setAttribute('d', k < 6 ? path(geoGraticule10()) || '' : '');
+      landEl.setAttribute('d', path(map.land) || '');
+      borderEl.setAttribute('d', path(map.borders) || '');
       const r = proj.rotate();
       const center: [number, number] = [-r[0], -r[1]];
       pins.forEach((p: any, i: number) => {
-        const visible = geoDistance([p.lng, p.lat], center) < Math.PI / 2;
-        const xy = proj([p.lng, p.lat]);
         const g = pinEls[i];
-        if (!visible || !xy) { g.setAttribute('visibility', 'hidden'); return; }
+        const xy = geoDistance([p.lng, p.lat], center) < Math.PI / 2 ? proj([p.lng, p.lat]) : null;
+        if (!xy || xy[0] < -20 || xy[0] > 460 || xy[1] < -20 || xy[1] > 460) { g.setAttribute('visibility', 'hidden'); return; }
         g.setAttribute('visibility', 'visible');
-        g.setAttribute('transform', `translate(${xy[0]},${xy[1]})`);
-        g.classList.toggle('pin--active', p.trip === active);
+        g.setAttribute('transform', `translate(${xy[0].toFixed(1)},${xy[1].toFixed(1)})`);
+        g.classList.toggle('pin--in', p.trip === selTrip);
+        g.classList.toggle('pin--out', selTrip >= 0 && p.trip !== selTrip);
+        g.classList.toggle('pin--active', p.trip === selTrip && p.stop === selStop);
+      });
+      placeLabels();
+    }
+
+    // Greedy label placement for the selected place: try right, left, above, below; hide if nothing fits.
+    const CAND = [[9, 4, 'start'], [-9, 4, 'end'], [0, -10, 'middle'], [0, 18, 'middle']] as const;
+    function placeLabels() {
+      if (selTrip < 0) return;
+      const boxes: number[][] = [];
+      const items = pins.map((p: any, i: number) => ({ p, g: pinEls[i] }))
+        .filter(({ p, g }: any) => p.trip === selTrip && g.getAttribute('visibility') === 'visible')
+        .sort((a: any, b: any) => (b.p.stop === selStop ? 1 : 0) - (a.p.stop === selStop ? 1 : 0));
+      const pts = items.map(({ g }: any) => g.getAttribute('transform').match(/[-\d.]+/g).map(Number));
+      pts.forEach(([x, y]: number[]) => boxes.push([x - 5, y - 5, x + 5, y + 5]));
+      items.forEach(({ p, g }: any, idx: number) => {
+        const [x, y] = pts[idx];
+        const label = g.querySelector('.pin-label');
+        const w = p.name.length * (p.stop === selStop ? 7.6 : 6.8) + 4, h = 14;
+        let placed = false;
+        for (const [dx, dy, anchor] of CAND) {
+          const x0 = anchor === 'start' ? x + dx : anchor === 'end' ? x + dx - w : x - w / 2;
+          const y0 = y + dy - 11;
+          const box = [x0, y0, x0 + w, y0 + h];
+          const hit = boxes.some((b, bi) => bi !== idx && box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+          if (!hit && box[0] > 2 && box[2] < 438 && box[1] > 2 && box[3] < 438) {
+            label.setAttribute('x', String(dx)); label.setAttribute('y', String(dy)); label.setAttribute('text-anchor', anchor);
+            boxes.push(box); placed = true; break;
+          }
+        }
+        g.classList.toggle('pin--nolabel', !placed);
       });
     }
     draw();
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let spinning = !reduce;
-    let last = performance.now();
+    let spinning = !reduce, last = performance.now(), animating = false;
     function tick(now: number) {
-      if (spinning) {
+      if (spinning && !animating && selTrip < 0) {
         const r = proj.rotate();
         proj.rotate([r[0] + (now - last) * 0.006, r[1], r[2]]);
         draw();
@@ -101,40 +179,88 @@ const data = JSON.stringify({ pins, trips: trips.map((t) => ({ lat: t.stops[0].l
     }
     requestAnimationFrame(tick);
 
-    // Drag to rotate
-    let dragging = false; let sx = 0; let sy = 0; let sr: [number, number, number] = [0, 0, 0];
+    // Fit a set of [lng,lat] points: center + zoom so they fill ~60% of the view.
+    function fit(points: [number, number][], minDeg: number) {
+      const c = points.length === 1 ? points[0] : geoCentroid({ type: 'MultiPoint', coordinates: points } as any) as [number, number];
+      const spread = Math.max(minDeg * Math.PI / 180, ...points.map((p) => geoDistance(c, p)));
+      const scale = Math.min(R * MAXK, Math.max(R, (0.62 * R) / Math.sin(Math.min(spread, Math.PI / 2))));
+      return { center: c, scale };
+    }
+
+    function flyTo(center: [number, number], scale: number) {
+      spinning = false;
+      if (scale > R * 2.5) loadDetailed();
+      const from = proj.rotate(), s0 = proj.scale();
+      const interp = geoInterpolate([-from[0], -from[1]], center);
+      if (reduce) { proj.rotate([-center[0], -center[1], 0]).scale(scale); draw(); return; }
+      animating = true;
+      const dist = geoDistance([-from[0], -from[1]], center);
+      const dur = 700 + Math.min(900, dist * 500) + Math.abs(Math.log(scale / s0)) * 180;
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / dur);
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const c = interp(e);
+        // zoom out a little mid-flight when travelling far, then in
+        const mid = Math.min(s0, scale, R * (1 + 1.5 * (1 - Math.min(1, dist))));
+        const sc = e < 0.5 ? s0 + (mid - s0) * (e * 2) : mid + (scale - mid) * ((e - 0.5) * 2);
+        proj.rotate([-c[0], -c[1], 0]).scale(dist > 0.3 ? sc : s0 + (scale - s0) * e);
+        draw();
+        if (t < 1) requestAnimationFrame(step); else animating = false;
+      };
+      requestAnimationFrame(step);
+    }
+
+    const worldPanel = wrap.querySelector<HTMLElement>('.g-world')!;
+    const details = [...wrap.querySelectorAll<HTMLElement>('.g-detail')];
+    function showPanel(i: number) {
+      worldPanel.hidden = i >= 0;
+      details.forEach((d) => (d.hidden = Number(d.dataset.detail) !== i));
+      wrap!.dataset.view = i >= 0 ? 'zoom' : 'world';
+    }
+    function markStops() {
+      wrap!.querySelectorAll<HTMLElement>('.g-stop').forEach((b) =>
+        b.classList.toggle('g-stop--active', Number(b.dataset.trip) === selTrip && Number(b.dataset.stop) === selStop));
+    }
+    function selectTrip(i: number) {
+      selTrip = i; selStop = -1; showPanel(i); markStops();
+      const f = fit(trips[i].stops, trips[i].stops.length === 1 ? 2.2 : 0.6);
+      flyTo(f.center, f.scale);
+    }
+    function selectStop(i: number, s: number) {
+      selTrip = i; selStop = s; showPanel(i); markStops();
+      const p = trips[i].stops[s];
+      flyTo(p, Math.max(proj.scale(), fit([p], 1.2).scale));
+    }
+    function world() {
+      selTrip = -1; selStop = -1; showPanel(-1); markStops();
+      const r = proj.rotate();
+      flyTo([-r[0], Math.max(-35, Math.min(35, -r[1]))], R);
+      setTimeout(() => { spinning = !reduce; }, 1600);
+    }
+
+    wrap.querySelectorAll<HTMLButtonElement>('.trip').forEach((b) => b.addEventListener('click', () => selectTrip(Number(b.dataset.trip))));
+    wrap.querySelectorAll<HTMLButtonElement>('.g-stop').forEach((b) => b.addEventListener('click', () => selectStop(Number(b.dataset.trip), Number(b.dataset.stop))));
+    wrap.querySelectorAll<HTMLButtonElement>('.g-back').forEach((b) => b.addEventListener('click', world));
+    wrap.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => selectTrip(Number(b.dataset.go))));
+    wrap.addEventListener('keydown', (e) => { if (e.key === 'Escape' && selTrip >= 0) world(); });
+
+    // Drag to rotate; sensitivity follows zoom so zoomed views pan gently.
+    let dragging = false, sx = 0, sy = 0, sr: [number, number, number] = [0, 0, 0];
     svg.addEventListener('pointerdown', (e) => {
+      if ((e.target as Element).closest('.pin')) return;
       dragging = true; spinning = false; sx = e.clientX; sy = e.clientY; sr = proj.rotate() as any;
       svg.setPointerCapture(e.pointerId); svg.classList.add('dragging');
     });
     svg.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      const k = 0.35;
-      const lat = Math.max(-80, Math.min(80, sr[1] - (e.clientY - sy) * k));
+      const rect = svg.getBoundingClientRect();
+      const k = (0.35 * (440 / rect.width)) / (proj.scale() / R);
+      const lat = Math.max(-85, Math.min(85, sr[1] - (e.clientY - sy) * k));
       proj.rotate([sr[0] + (e.clientX - sx) * k, lat, sr[2]]);
       draw();
     });
     const end = () => { dragging = false; svg.classList.remove('dragging'); };
     svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
-
-    // Fly to a trip
-    function flyTo(i: number) {
-      spinning = false; active = i;
-      document.querySelectorAll('.trip').forEach((b) => b.classList.toggle('trip--active', Number((b as HTMLElement).dataset.trip) === i));
-      const from = proj.rotate();
-      const target: [number, number] = [trips[i].lng, trips[i].lat];
-      const interp = geoInterpolate([-from[0], -from[1]], target);
-      if (reduce) { proj.rotate([-target[0], -target[1], 0]); draw(); return; }
-      const t0 = performance.now(); const dur = 1100;
-      const step = (now: number) => {
-        const t = Math.min(1, (now - t0) / dur);
-        const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        const c = interp(e);
-        proj.rotate([-c[0], -c[1], 0]); draw();
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-    document.querySelectorAll<HTMLButtonElement>('.trip').forEach((b) => b.addEventListener('click', () => flyTo(Number(b.dataset.trip))));
   }
 </script>
