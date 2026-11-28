@@ -116,7 +116,7 @@ export const engagements = [
       'Governance checks moved from after-the-fact audits to pull-request time',
     ],
     leadership: soon("How I worked with C-level sponsors to drive adoption of the platform. I'm writing this part up now."),
-    stack: ['Databricks', 'Unity Catalog', 'Lakeflow', 'Asset Bundles', 'Bicep', 'GitHub Actions', 'Azure DevOps', 'Genie'],
+    stack: ['Databricks', 'Unity Catalog', 'Lakeflow', 'Asset Bundles', 'Bicep', 'GitHub Actions', 'Azure DevOps', 'Genie', 'Claude', 'Python', 'Snowflake', 'ADO', 'Azure', 'ADLS'],
   },
   {
     id: 'profitability',
@@ -133,7 +133,7 @@ export const engagements = [
       'Became the reference source for profitability and cost-driver reporting across multiple regions',
     ],
     leadership: soon('How I brought finance and executive stakeholders to trust one set of numbers. Coming soon.'),
-    stack: ['Databricks', 'Python', 'SQL', 'Power BI'],
+    stack: ['Snowflake', 'Databricks', 'Python', 'SQL', 'Power BI'],
   },
   {
     id: 'telco',
