@@ -50,20 +50,29 @@ import { link } from '../data/link';
             <div class="engagements">
               {engagements.map((e) => (
                 <article class="engagement" id={`g2m-${e.id}`}>
-                  <div class="engagement-head">
-                    <div>
-                      <div class="label">{e.dates} · {e.client}</div>
-                      <h3>{e.role}</h3>
-                    </div>
+                  <header class="eng-head">
+                    <div class="label">{e.dates} · {e.client}</div>
+                    <h3>{e.role}</h3>
+                  </header>
+                  <p class="eng-lead">{e.situation}</p>
+                  <p class="eng-role"><strong>My role.</strong> {e.myRole}</p>
+
+                  <div class="eng-block">
+                    <h4>Impact</h4>
+                    <ul class="eng-impact">{e.impact.map((b) => <li>{b}</li>)}</ul>
                   </div>
-                  <dl class="engagement-grid">
-                    <div><dt>The situation</dt><dd>{e.situation}</dd></div>
-                    <div><dt>My role</dt><dd>{e.myRole}</dd></div>
-                    <div class="span2"><dt>What I built</dt><dd><ul>{e.built.map((b) => <li>{b}</li>)}</ul></dd></div>
-                    <div><dt>Impact</dt><dd><ul>{e.impact.map((b) => <li>{b}</li>)}</ul></dd></div>
-                    <div><dt>Working with leadership</dt><dd><T value={e.leadership} /></dd></div>
-                  </dl>
-                  <ul class="chips">{e.stack.map((t) => <li>{t}</li>)}</ul>
+
+                  <div class="eng-block">
+                    <h4>What I built</h4>
+                    <ul class="eng-built">{e.built.map((b) => <li>{b}</li>)}</ul>
+                  </div>
+
+                  <div class="eng-lead-box">
+                    <h4>Working with leadership</h4>
+                    <T value={e.leadership} />
+                  </div>
+
+                  <ul class="chips" aria-label="Stack">{e.stack.map((t) => <li>{t}</li>)}</ul>
                 </article>
               ))}
               <p class="muted" style="font-size:15px">Client names are left out on purpose. The patterns behind this work are written up in my <a href={link('/#notes')}>notes</a>.</p>
