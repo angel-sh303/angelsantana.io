@@ -585,3 +585,25 @@ img { max-width: 100%; display: block; }
 .g-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .g-nav button { background: none; border: 0; color: var(--feature-label); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; padding: 6px 0; }
 .pin--nolabel .pin-label { opacity: 0 !important; }
+
+/* Globe: light-mode map (calm blues and sands instead of the dark green card) */
+:root:not([data-theme='dark']) .globe-wrap {
+  --feature: #FFFFFF; --feature-edge: #E7E3DA; --feature-line: #E4E0D7;
+  --feature-text: #1C1F1A; --feature-body: #4A5147; --feature-label: #2F6B4F;
+}
+:root:not([data-theme='dark']) .globe-sphere { fill: #E6EDF1; stroke: #CFD9DF; }
+:root:not([data-theme='dark']) .globe-grat { stroke: #CFD9DF; opacity: 1; }
+:root:not([data-theme='dark']) .globe-land { fill: #F6F3EC; }
+:root:not([data-theme='dark']) .globe-borders { stroke: #B4AEA2; }
+:root:not([data-theme='dark']) .globe-admin { stroke: #CBC5B8; opacity: 1; }
+:root:not([data-theme='dark']) .pin-dot { fill: #1C1F1A; stroke: #FFFFFF; }
+:root:not([data-theme='dark']) .pin--home .pin-dot,
+:root:not([data-theme='dark']) .pin--active .pin-dot { fill: #2F6B4F; }
+:root:not([data-theme='dark']) .pin--in .pin-dot { fill: #1C1F1A; }
+:root:not([data-theme='dark']) .pin--in.pin--active .pin-dot { fill: #2F6B4F; }
+:root:not([data-theme='dark']) .pin-label { fill: #1C1F1A; stroke: #FFFFFF; }
+:root:not([data-theme='dark']) .trip:hover, :root:not([data-theme='dark']) .trip--active,
+:root:not([data-theme='dark']) .g-stop:hover, :root:not([data-theme='dark']) .g-stop--active { background: #F1EFEA; }
+:root:not([data-theme='dark']) .trip-dot { background: #1C1F1A; }
+:root:not([data-theme='dark']) .trip--home .trip-dot, :root:not([data-theme='dark']) .trip--active .trip-dot,
+:root:not([data-theme='dark']) .g-stop--active .trip-dot { background: #2F6B4F; }
