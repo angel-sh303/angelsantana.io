@@ -35,8 +35,8 @@ export const offTheClock = {
   text: 'Weekends in the mountains. My goldendoodle sets the itinerary: no river or creek, no trip. Otherwise: side projects, gaming, family.',
   // Replace with real photos in public/photos/ (e.g. { src: 'photos/dog.jpg', alt: '...' }).
   photos: [
-    { src: null as string | null, alt: 'Me and my goldendoodle', label: 'you + the dog' },
-    { src: null as string | null, alt: 'A Colorado mountain town', label: 'mountain town' },
+    { src: null as string | null, alt: 'Me and my goldendoodle', label: 'With my goldendoodle', icon: 'paw' },
+    { src: null as string | null, alt: 'A Colorado mountain town', label: 'Colorado mountain towns', icon: 'mountain' },
   ],
 };
 
@@ -93,9 +93,9 @@ export const projects = {
       href: 'https://github.com/angel-sh303/angelsantana.io',
       linkLabel: 'Code',
       caseStudy: [
-        { heading: 'Why I rebuilt it', text: soon('My old site was a 2021 React app that search engines could barely read. The full story of why I started over is next.') },
+        { heading: 'Why I rebuilt it', text: soon('My old site was a 2021 React app that search engines could barely read, so I started over from scratch.') },
         { heading: 'How it works', text: soon('Astro, theme tokens, the starfield and the GitHub Pages deploy, explained.') },
-        { heading: 'What I learned', text: soon() },
+        { heading: 'What I learned', text: soon('What I would keep, and what I would do differently next time.') },
       ] as { heading: string; text: Text }[],
     },
     {
@@ -109,7 +109,7 @@ export const projects = {
       caseStudy: [
         { heading: 'The problem', text: soon('Why flagging a phishing link from the URL alone is useful, and hard.') },
         { heading: 'How it works', text: soon('Domain and path feature engineering, a LinearSVC pipeline trained on the PhishStorm dataset, and the Streamlit app.') },
-        { heading: 'What I learned', text: soon() },
+        { heading: 'What I learned', text: soon('What my first security ML project taught me about features versus models.') },
       ] as { heading: string; text: Text }[],
     },
     {
@@ -123,7 +123,7 @@ export const projects = {
       caseStudy: [
         { heading: 'The idea', text: soon('Making a forecasting model explorable by people who never open a notebook.') },
         { heading: 'How it works', text: soon('Yahoo Finance data, support vector regression and the Streamlit interface.') },
-        { heading: 'What I learned', text: soon() },
+        { heading: 'What I learned', text: soon('Why price forecasting is humbling, and what building for non-technical users taught me.') },
       ] as { heading: string; text: Text }[],
     },
   ],
@@ -165,8 +165,10 @@ export const now = {
   items: [
     { label: 'Work', text: 'leading platform engineering for an enterprise Databricks program' },
     { label: 'Building', text: '305 Report, a self-running GTA VI clips pipeline on Azure, and this site' },
-    { label: 'Learning', text: '[your pick]' },
-    { label: 'Life', text: '[one line]' },
+    // PLACEHOLDER: swap in what you're actually learning.
+    { label: 'Learning', text: 'picking my next deep dive; I will update this soon' },
+    // PLACEHOLDER: swap in a line about life right now.
+    { label: 'Life', text: 'weekends in the mountains, planned around my goldendoodle' },
   ],
 };
 

@@ -44,7 +44,7 @@ export const chapters = [
       "We never made it to a beta or a production release. But building something for a real user, with no one to hand the hard parts to, taught me more about scope, trade-offs and customers than any class did.",
     ] as Text[],
     footnotes: [
-      { role: 'CTO · Data consultant', dates: 'Apr – Aug 2021', text: soon('A short consulting stint where I led the technical side. Details coming soon.') },
+      { role: 'CTO · Data consultant', dates: 'Apr – Aug 2021', text: soon('A short consulting stint where I led the technical side.') },
     ],
   },
   {
@@ -74,7 +74,7 @@ export const chapters = [
       },
     ],
     footnotes: [
-      { role: 'Data scientist intern', dates: 'Jan – Apr 2022', text: soon('My first data science role in industry. Details coming soon.') },
+      { role: 'Data scientist intern', dates: 'Jan – Apr 2022', text: soon('My first data science role in industry.') },
     ],
   },
   {
@@ -132,7 +132,7 @@ export const engagements = [
     impact: [
       'Became the reference source for profitability and cost-driver reporting across multiple regions',
     ],
-    leadership: soon('How I brought finance and executive stakeholders to trust one set of numbers. Coming soon.'),
+    leadership: soon('How I brought finance and executive stakeholders to trust one set of numbers.'),
     stack: ['Snowflake', 'Databricks', 'Python', 'SQL', 'Power BI'],
   },
   {
@@ -150,7 +150,7 @@ export const engagements = [
     impact: [
       'Downstream analytics and campaign decisioning ran from one shared layer',
     ],
-    leadership: soon(),
+    leadership: soon('How I turned what operations and marketing leaders asked for into data products they trusted.'),
     stack: ['Snowflake', 'dbt', 'Python', 'SQL', 'Retool', 'JavaScript'],
   },
 ];

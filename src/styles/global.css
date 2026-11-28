@@ -419,3 +419,5 @@ img { max-width: 100%; display: block; }
 .pcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .pcs-block { background: var(--card); border: 1px solid var(--line2); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.65; color: var(--body); }
 .pcs-block h2 { font-size: 22px; color: var(--text); }
+.photo--art { flex-direction: column; gap: 10px; color: var(--accent); font-size: 13px; font-weight: 600; padding: 12px; }
+.photo--art span { color: var(--text); }
