@@ -45,7 +45,10 @@ const s = projects.spotlight;
             <p>{p.text}</p>
             <ul class="more-tags" aria-label="Tech">{p.tags.map((t) => <li>{t}</li>)}</ul>
           </div>
-          <a class="more-link" href={p.href} target="_blank" rel="noopener" aria-label={`${p.name} ${p.linkLabel}`}>{p.linkLabel} ↗</a>
+          <div class="more-links">
+            <a class="more-link" href={link(`/projects/${p.slug}`)} aria-label={`${p.name} case study`}>Case study →</a>
+            <a class="more-link more-link--alt" href={p.href} target="_blank" rel="noopener" aria-label={`${p.name} ${p.linkLabel}`}>{p.linkLabel} ↗</a>
+          </div>
         </li>
       ))}
     </ul>

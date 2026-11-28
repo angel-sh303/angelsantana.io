@@ -1,0 +1,35 @@
+---
+// Case study pages for the "More projects" list. Content lives in src/data/site.ts (projects.more).
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { projects } from '../../data/site';
+import { link } from '../../data/link';
+
+export function getStaticPaths() {
+  return projects.more.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<Base title={`${p.name} · Angel Santana Hernandez`} description={p.text}>
+  <header class="cs-hero wrap">
+    <a class="back label" href={link('/#projects')}>← All projects</a>
+    <div class="label">Project · {p.year}</div>
+    <h1>{p.name}</h1>
+    <p class="lead">{p.text}</p>
+    <ul class="chips" aria-label="Tech">{p.tags.map((t) => <li>{t}</li>)}</ul>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={p.href} target="_blank" rel="noopener">View the {p.linkLabel.toLowerCase()} ↗</a>
+    </div>
+  </header>
+
+  <section class="section wrap">
+    <div class="pcs">
+      {p.caseStudy.map((s) => (
+        <article class="pcs-block">
+          <h2>{s.heading}</h2>
+          <T value={s.text} />
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

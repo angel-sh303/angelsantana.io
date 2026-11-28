@@ -1,3 +1,4 @@
+import { soon, type Text } from './text';
 // All site copy lives here. Edit this file to update the site.
 
 export const person = {
@@ -84,28 +85,46 @@ export const projects = {
   },
   more: [
     {
+      slug: 'angelsantana-io',
       name: 'angelsantana.io',
       text: 'This site. Light and graphite themes, a CSS-only starfield that respects reduced motion, and every page built to static HTML.',
       tags: ['Astro', 'CSS', 'GitHub Actions'],
       year: '2026',
       href: 'https://github.com/angel-sh303/angelsantana.io',
       linkLabel: 'Code',
+      caseStudy: [
+        { heading: 'Why I rebuilt it', text: soon('My old site was a 2021 React app that search engines could barely read. The full story of why I started over is next.') },
+        { heading: 'How it works', text: soon('Astro, theme tokens, the starfield and the GitHub Pages deploy, explained.') },
+        { heading: 'What I learned', text: soon() },
+      ] as { heading: string; text: Text }[],
     },
     {
+      slug: 'phishing-url-classifier',
       name: 'Phishing URL classifier',
       text: 'Flags phishing links from the URL alone, with 88% accuracy on about 24,000 test URLs. Containerized and served as a web app.',
       tags: ['scikit-learn', 'Docker', 'Streamlit'],
       year: '2022',
       href: 'https://github.com/iamAngelSH/phishing_url',
       linkLabel: 'Code',
+      caseStudy: [
+        { heading: 'The problem', text: soon('Why flagging a phishing link from the URL alone is useful, and hard.') },
+        { heading: 'How it works', text: soon('Domain and path feature engineering, a LinearSVC pipeline trained on the PhishStorm dataset, and the Streamlit app.') },
+        { heading: 'What I learned', text: soon() },
+      ] as { heading: string; text: Text }[],
     },
     {
+      slug: 'stock-price-predictor',
       name: 'Stock price predictor',
       text: 'Pulls market data from Yahoo Finance and forecasts prices with support vector regression, in an app anyone can explore.',
       tags: ['scikit-learn', 'yfinance', 'Streamlit'],
       year: '2022',
       href: 'https://github.com/iamAngelSH/streamlit_stockPrice',
       linkLabel: 'Code',
+      caseStudy: [
+        { heading: 'The idea', text: soon('Making a forecasting model explorable by people who never open a notebook.') },
+        { heading: 'How it works', text: soon('Yahoo Finance data, support vector regression and the Streamlit interface.') },
+        { heading: 'What I learned', text: soon() },
+      ] as { heading: string; text: Text }[],
     },
   ],
 };

@@ -409,3 +409,13 @@ img { max-width: 100%; display: block; }
   .more-row { grid-template-columns: 1fr; }
   .more-name { flex-direction: row; justify-content: space-between; align-items: baseline; }
 }
+.more-links { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 4px; }
+.more-link { padding-top: 0; }
+.more-link--alt { color: var(--muted); }
+.more-link--alt:hover { color: var(--accent); }
+@media (max-width: 800px) { .more-links { flex-direction: row; gap: 20px; align-items: center; } }
+
+/* ---------- Project case study pages ---------- */
+.pcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.pcs-block { background: var(--card); border: 1px solid var(--line2); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.65; color: var(--body); }
+.pcs-block h2 { font-size: 22px; color: var(--text); }

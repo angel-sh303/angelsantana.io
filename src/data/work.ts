@@ -5,8 +5,8 @@
 // when you have the real text, e.g.  text: 'I presented the roadmap to...'
 // Search this file for "soon(" to find every placeholder.
 
-export type Text = string | { placeholder: true; text: string };
-export const soon = (text = 'More detail on this is on the way.'): Text => ({ placeholder: true, text });
+import { soon, type Text } from './text';
+export { soon, type Text };
 
 export const story = {
   heading: 'The story so far',
