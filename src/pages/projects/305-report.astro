@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Architecture from '../../components/Architecture.astro';
+import { intro, lifecycle, decisions, guardrails, roadmap } from '../../data/pipeline';
+import { link } from '../../data/link';
+const pill = { done: 'Done', now: 'In progress', next: 'Next', later: 'Later' } as Record<string, string>;
+---
+<Base
+  title="305 Report: a $6-a-month media pipeline on Azure · Angel Santana Hernandez"
+  description="How I built 305 Report, a serverless pipeline that turns trending GTA VI Twitch clips into captioned Shorts for TikTok and YouTube, for about $6 a month on Azure.">
+  <header class="cs-hero wrap">
+    <a class="back label" href={link('/#project')}>← Home</a>
+    <div class="label">{intro.label}</div>
+    <h1>{intro.title}</h1>
+    <p class="lead">{intro.lead}</p>
+    <div class="cs-stats">
+      {intro.stats.map((s) => <div class="cs-stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
+    </div>
+    <ul class="chips" aria-label="Tech stack">{intro.stack.map((t) => <li>{t}</li>)}</ul>
+  </header>
+
+  <section class="section wrap" aria-labelledby="arch-h">
+    <div class="section-head"><h2 class="h2" id="arch-h">How it fits together</h2></div>
+    <p class="cs-intro">Five workloads on Azure Container Apps, wired together by a storage queue. Nothing runs, or costs money, unless there is work to do.</p>
+    <Architecture />
+  </section>
+
+  <section class="section wrap" aria-labelledby="life-h">
+    <div class="section-head"><h2 class="h2" id="life-h">One clip's journey</h2></div>
+    <ol class="life">
+      {lifecycle.map((s) => <li><strong>{s.step}</strong><p>{s.text}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="section wrap" aria-labelledby="dec-h">
+    <div class="section-head"><h2 class="h2" id="dec-h">Design decisions</h2></div>
+    <div class="decisions">
+      {decisions.map((d) => <article class="card"><h3>{d.title}</h3><p>{d.text}</p></article>)}
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="guard-h">
+    <div class="section-head"><h2 class="h2" id="guard-h">Guardrails</h2></div>
+    <p class="cs-intro">A bot that posts on its own needs limits. These are enforced in code, not by me remembering to check.</p>
+    <ul class="guard">{guardrails.map((g) => <li>{g}</li>)}</ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="road-h">
+    <div class="section-head"><h2 class="h2" id="road-h">Where it's headed</h2></div>
+    <div class="road">
+      {roadmap.map((r) => (
+        <article class="card">
+          <span class={`pill pill--${r.status}`}>{pill[r.status]}</span>
+          <div class="label">{r.phase}</div>
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+        </article>
+      ))}
+    </div>
+    <p class="earlier">Live metrics and the source code will be published here once phase 2 lands.</p>
+  </section>
+</Base>

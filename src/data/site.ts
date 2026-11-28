@@ -69,10 +69,11 @@ export const earlier =
 
 export const project = {
   label: 'Side project · Nov 2026 – present',
-  title: 'A $6-a-month media pipeline on Azure',
-  text: 'It finds trending clips, renders captioned vertical shorts, and publishes them to TikTok and YouTube on its own. Terraform, GitHub Actions with OIDC, and a queue-driven worker that scales to zero.',
+  title: '305 Report: a $6-a-month media pipeline on Azure',
+  text: 'A GTA VI clips channel that runs itself: it finds trending Twitch moments, renders captioned vertical Shorts, and publishes them to TikTok and YouTube. Terraform, GitHub Actions with OIDC, and a queue-driven worker that scales to zero.',
   steps: ['Discover trending clips', 'Snapshot to the lake', 'Render with captions', 'Publish to TikTok + YouTube'],
-  cta: 'Case study coming soon',
+  cta: 'Read the case study',
+  href: '/projects/305-report',
 };
 
 export const notes = [
@@ -110,7 +111,7 @@ export const now = {
   updated: 'November 2026',
   items: [
     { label: 'Work', text: 'leading platform engineering for an enterprise Databricks program' },
-    { label: 'Building', text: 'a media pipeline on Azure, and this site' },
+    { label: 'Building', text: '305 Report, a self-running GTA VI clips pipeline on Azure, and this site' },
     { label: 'Learning', text: '[your pick]' },
     { label: 'Life', text: '[one line]' },
   ],

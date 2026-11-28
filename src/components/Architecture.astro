@@ -1,0 +1,99 @@
+---
+// Interactive, animated architecture diagram for the 305 Report pipeline.
+import { components } from '../data/pipeline';
+
+const W = 170, H = 64;
+const pos: Record<string, [number, number]> = {
+  twitch: [20, 90], discover: [230, 90], queue: [440, 90], worker: [650, 90], platforms: [860, 90],
+  lake: [230, 300], bot: [440, 300], watchdog: [650, 300], stats: [860, 300],
+};
+const cx = (id: string) => pos[id][0] + W / 2;
+const cy = (id: string) => pos[id][1] + H / 2;
+const R = (id: string) => pos[id][0] + W;
+const L = (id: string) => pos[id][0];
+const T = (id: string) => pos[id][1];
+const B = (id: string) => pos[id][1] + H;
+
+// Edges: id, path, label, label position, dot duration
+const edges = [
+  { id: 'e1', d: `M${R('twitch')},${cy('twitch')} L${L('discover')},${cy('discover')}`, label: 'clips', lx: 125, ly: 112, dur: 2.2 },
+  { id: 'e2', d: `M${R('discover')},${cy('discover')} L${L('queue')},${cy('queue')}`, label: 'best picks', lx: 335, ly: 112, dur: 2.2 },
+  { id: 'e3', d: `M${R('queue')},${cy('queue')} L${L('worker')},${cy('worker')}`, label: 'KEDA wake', lx: 545, ly: 112, dur: 2.2 },
+  { id: 'e4', d: `M${R('worker')},${cy('worker')} L${L('platforms')},${cy('platforms')}`, label: 'Shorts', lx: 755, ly: 112, dur: 2.2 },
+  { id: 'e5', d: `M${cx('discover')},${B('discover')} L${cx('lake')},${T('lake')}`, label: 'snapshots', lx: 350, ly: 228, dur: 2.6 },
+  { id: 'e6', d: `M${R('discover') - 20},${B('discover')} L${L('bot') + 20},${T('bot')}`, label: 'cards', lx: 420, ly: 205, dur: 2.8 },
+  { id: 'e7', d: `M${cx('bot')},${T('bot')} L${cx('queue')},${B('queue')}`, label: 'my picks', lx: 590, ly: 228, dur: 2.6 },
+  { id: 'e8', d: `M${L('watchdog')},${cy('watchdog')} L${R('bot')},${cy('bot')}`, label: 'alerts', lx: 635, ly: 322, dur: 2.4 },
+  { id: 'e9', d: `M${cx('platforms')},${B('platforms')} L${cx('stats')},${T('stats')}`, label: 'metrics', lx: 1010, ly: 228, dur: 2.6 },
+  { id: 'e10', d: `M${cx('stats')},${B('stats')} C${cx('stats')},440 ${cx('lake')},440 ${cx('lake')},${B('lake')}`, label: 'nightly stats', lx: 630, ly: 420, dur: 4.5 },
+];
+// label x for e6/e7/e9 tweaked so they sit beside their lines
+const data = JSON.stringify(components);
+---
+<div class="arch">
+  <div class="arch-scroll">
+    <svg class="arch-svg" viewBox="0 0 1050 460" role="group" aria-label="305 Report architecture. Select a component for details.">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="arch-arrowhead" />
+        </marker>
+      </defs>
+      <text x="20" y="40" class="arch-zone">Pipeline</text>
+      <text x="20" y="262" class="arch-zone">Data, control and health</text>
+      {edges.map((e) => (
+        <g class="arch-edge">
+          <path id={e.id} d={e.d} class="arch-line" marker-end="url(#arrow)" fill="none" />
+          <text x={e.lx} y={e.ly} class="arch-label" text-anchor="middle">{e.label}</text>
+          <circle r="4.5" class="arch-dot">
+            <animateMotion dur={`${e.dur}s`} repeatCount="indefinite" rotate="auto">
+              <mpath href={`#${e.id}`} />
+            </animateMotion>
+          </circle>
+        </g>
+      ))}
+      {components.map((c) => (
+        <g class="arch-node" data-id={c.id} tabindex="0" role="button" aria-label={`${c.name}: ${c.kind}`} aria-pressed="false">
+          <rect x={pos[c.id][0]} y={pos[c.id][1]} width={W} height={H} rx="14" />
+          <text x={cx(c.id)} y={cy(c.id) - 4} text-anchor="middle" class="arch-name">{c.name}</text>
+          <text x={cx(c.id)} y={cy(c.id) + 16} text-anchor="middle" class="arch-kind">{c.kind.split(' · ')[0]}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <div class="arch-panel" aria-live="polite">
+    <div class="label" id="arch-kind"></div>
+    <h3 id="arch-name"></h3>
+    <p id="arch-what"></p>
+    <ul id="arch-details"></ul>
+  </div>
+  <p class="arch-hint muted">Select any component to see what it does. Dots show data moving through the system.<span class="arch-swipe"> Swipe the diagram sideways to see all of it.</span></p>
+</div>
+
+<script type="application/json" id="arch-data" set:html={data}></script>
+<script is:inline>
+  (function () {
+    var data = JSON.parse(document.getElementById('arch-data').textContent);
+    var byId = {}; data.forEach(function (c) { byId[c.id] = c; });
+    var nodes = document.querySelectorAll('.arch-node');
+    function show(id) {
+      var c = byId[id]; if (!c) return;
+      nodes.forEach(function (n) {
+        var on = n.getAttribute('data-id') === id;
+        n.classList.toggle('active', on);
+        n.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.getElementById('arch-kind').textContent = c.kind;
+      document.getElementById('arch-name').textContent = c.name;
+      document.getElementById('arch-what').textContent = c.what;
+      var ul = document.getElementById('arch-details'); ul.innerHTML = '';
+      c.details.forEach(function (d) { var li = document.createElement('li'); li.textContent = d; ul.appendChild(li); });
+    }
+    nodes.forEach(function (n) {
+      n.addEventListener('click', function () { show(n.getAttribute('data-id')); });
+      n.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(n.getAttribute('data-id')); }
+      });
+    });
+    show('worker');
+  })();
+</script>
