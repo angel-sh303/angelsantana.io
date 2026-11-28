@@ -21,6 +21,10 @@ npm run dev      # http://localhost:4321
 npm run build    # outputs to dist/
 ```
 
+## Globe data
+
+The globe on /about uses world-atlas (country borders) and `src/data/geo/admin1.json`: Natural Earth admin-1 lines (states, provinces, regions), trimmed to the countries in `places.trips` and simplified with mapshaper. If you add a trip in a new country, regenerate it from `ne_10m_admin_1_states_provinces_lines.geojson` with that country included. Both load only when someone zooms in.
+
 ## Theme and motion
 
 - Light mode: warm off-white with a forest-green accent. Dark mode: graphite with an amber accent. Tokens are at the top of `src/styles/global.css`.

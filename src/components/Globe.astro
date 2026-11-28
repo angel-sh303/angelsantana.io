@@ -17,6 +17,7 @@ const data = JSON.stringify({ pins, trips: trips.map((t) => ({ stops: t.stops.ma
         <path class="globe-sphere" d=""></path>
         <path class="globe-grat" d=""></path>
         <path class="globe-land" d=""></path>
+        <path class="globe-admin" d=""></path>
         <path class="globe-borders" d=""></path>
         <g class="globe-pins"></g>
       </g>
@@ -92,15 +93,17 @@ const data = JSON.stringify({ pins, trips: trips.map((t) => ({ stops: t.stops.ma
     const path = geoPath(proj);
     const NS = 'http://www.w3.org/2000/svg';
     const $ = (s: string) => svg.querySelector(s)!;
-    const sphereEl = $('.globe-sphere'), gratEl = $('.globe-grat'), landEl = $('.globe-land'), borderEl = $('.globe-borders'), pinG = $('.globe-pins');
+    const sphereEl = $('.globe-sphere'), gratEl = $('.globe-grat'), landEl = $('.globe-land'), borderEl = $('.globe-borders'), adminEl = $('.globe-admin'), pinG = $('.globe-pins');
+    let admin: any = null; // state / province / region lines, loaded with the detailed map
 
     const toMap = (w: any) => ({ land: feature(w, w.objects.countries) as any, borders: mesh(w, w.objects.countries, (a: any, b: any) => a !== b) });
     let map = toMap(world110 as any);
     let detailed: Promise<void> | null = null;
-    const loadDetailed = () => detailed ??= import('world-atlas/countries-50m.json').then((m: any) => {
-      map = toMap(m.default ?? m);
-      draw();
-    }).catch(() => {});
+    const loadDetailed = () => detailed ??= Promise.all([
+      import('world-atlas/countries-50m.json').then((m: any) => { map = toMap(m.default ?? m); }),
+      // Natural Earth admin-1 lines, trimmed to the countries in places.trips (see README).
+      import('../data/geo/admin1.json').then((m: any) => { const t = m.default ?? m; admin = feature(t, t.objects[Object.keys(t.objects)[0]]); }),
+    ]).then(() => draw()).catch(() => {});
 
     const pinEls = pins.map((p: any) => {
       const g = document.createElementNS(NS, 'g');
@@ -121,6 +124,7 @@ const data = JSON.stringify({ pins, trips: trips.map((t) => ({ stops: t.stops.ma
       gratEl.setAttribute('d', k < 6 ? path(geoGraticule10()) || '' : '');
       landEl.setAttribute('d', path(map.land) || '');
       borderEl.setAttribute('d', path(map.borders) || '');
+      adminEl.setAttribute('d', admin && k > 2.5 ? path(admin) || '' : '');
       const r = proj.rotate();
       const center: [number, number] = [-r[0], -r[1]];
       pins.forEach((p: any, i: number) => {

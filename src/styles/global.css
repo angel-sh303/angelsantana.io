@@ -528,7 +528,8 @@ img { max-width: 100%; display: block; }
 .globe-sphere { fill: color-mix(in srgb, var(--feature) 70%, var(--feature-label) 12%); stroke: var(--feature-line); stroke-width: 1.5; }
 .globe-grat { fill: none; stroke: var(--feature-line); stroke-width: .6; opacity: .7; }
 .globe-land { fill: color-mix(in srgb, var(--feature-label) 38%, var(--feature)); }
-.globe-borders { fill: none; stroke: var(--feature); stroke-width: .6; }
+.globe-borders { fill: none; stroke: var(--feature); stroke-width: 1.1; }
+.globe-admin { fill: none; stroke: var(--feature); stroke-width: .6; stroke-dasharray: 3 2.5; opacity: .75; }
 .pin-dot { fill: var(--feature-text); stroke: var(--feature); stroke-width: 1.5; }
 .pin--home .pin-dot { fill: var(--feature-label); }
 .pin-ring { fill: none; stroke: var(--feature-label); stroke-width: 2; opacity: .55; }
