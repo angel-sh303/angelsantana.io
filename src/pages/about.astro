@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import Globe from '../components/Globe.astro';
+import { aboutIntro, shelf, movies, gaming, music, places, lola } from '../data/about';
+import { person } from '../data/site';
+import { link } from '../data/link';
+const initials = person.name.split(' ').slice(0, 2).map((w) => w[0]).join('');
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+const sections = [
+  ['shelf', 'On the shelf'], ['movies', 'Movies'], ['gaming', 'Gaming'], ['music', 'On repeat'], ['places', 'Places'], ['lola', 'Lola'],
+];
+---
+<Base title="About · Angel Santana Hernandez" description="Life outside work: books, movie reviews, gaming, music, places I've been, and Lola.">
+  <header class="wrap about-hero">
+    <div class="about-hero-main">
+      <a class="back label" href={link('/#about')}>← Home</a>
+      <div class="label">About</div>
+      <h1>{aboutIntro.heading}</h1>
+      <p class="lead">{aboutIntro.text}</p>
+      <ul class="about-facts">{aboutIntro.facts.map((f) => <li>{f}</li>)}</ul>
+    </div>
+    <div class="about-hero-photo">
+      {person.headshot
+        ? <img class="avatar" src={link(`/${person.headshot}`)} alt={`Photo of ${person.name}`} width="260" height="260" />
+        : <div class="avatar" role="img" aria-label={`${person.name} initials`}>{initials}</div>}
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="about-jump" aria-label="Sections">
+      {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+  </div>
+
+  <div class="wrap about-body">
+    <section id="shelf" class="about-sec" aria-labelledby="shelf-h">
+      <div class="about-sec-head"><h2 id="shelf-h">On the shelf</h2><span class="muted">{shelf.subtitle}</span></div>
+      {(shelf.reading || shelf.finished.length || shelf.next.length) ? (
+        <div class="about-grid about-grid--books">
+          {shelf.reading && (
+            <article class="book-now">
+              <div class="book-cover" aria-hidden="true">{shelf.reading.title}</div>
+              <div class="book-meta">
+                <span class="mini-label">Currently reading</span>
+                <strong>{shelf.reading.title}</strong>
+                <span class="muted">{shelf.reading.author}</span>
+                {shelf.reading.progress != null && (<><div class="bar"><div style={`width:${shelf.reading.progress}%`}></div></div><span class="muted small">{shelf.reading.progress}% through</span></>)}
+              </div>
+            </article>
+          )}
+          {shelf.finished.map((b) => <article class="a-card"><span class="mini-label">Finished · would recommend</span><strong>{b.title}</strong><span class="muted">{b.author}</span>{b.note && <p>{b.note}</p>}</article>)}
+          {shelf.next.map((b) => <article class="a-card"><span class="mini-label">Up next</span><strong>{b.title}</strong><span class="muted">{b.author}</span>{b.note && <p>{b.note}</p>}</article>)}
+        </div>
+      ) : <div class="a-empty"><span class="soon-badge">Coming soon</span>{shelf.empty}</div>}
+    </section>
+
+    <section id="movies" class="about-sec" aria-labelledby="movies-h">
+      <div class="about-sec-head"><h2 id="movies-h">Movie reviews</h2><span class="muted">{movies.subtitle}</span></div>
+      {movies.reviews.length ? (
+        <div class="about-grid about-grid--3">
+          {movies.reviews.map((m) => (
+            <article class="a-card">
+              <div class="row-between"><strong>{m.title}</strong><span class="muted small">{m.year}</span></div>
+              <div class="stars" aria-label={`${m.rating} out of 5 stars`}>{stars(m.rating)}</div>
+              <p>{m.take}</p>
+              <span class="muted small">Watched {m.watched}</span>
+            </article>
+          ))}
+        </div>
+      ) : <div class="a-empty"><span class="soon-badge">Coming soon</span>{movies.empty}</div>}
+    </section>
+
+    <section id="gaming" class="about-sec" aria-labelledby="gaming-h">
+      <div class="about-sec-head"><h2 id="gaming-h">Gaming</h2><a class="muted" href={link('/projects/305-report')}>{gaming.subtitle} →</a></div>
+      <div class="about-grid about-grid--games">
+        <article class="game-now">
+          <span class="mini-label">{gaming.now.label}</span>
+          <strong>{gaming.now.title}</strong>
+          <p>{gaming.now.note}</p>
+        </article>
+        {gaming.favorites.map((g) => <article class="a-card"><span class="mini-label">All-time favorite</span><strong>{g.title}</strong><p>{g.note}</p></article>)}
+        {gaming.next.map((g) => <article class="a-card"><span class="mini-label">Up next</span><strong>{g.title}</strong><p>{g.note}</p></article>)}
+        {!gaming.favorites.length && !gaming.next.length && <div class="a-empty a-empty--fill"><span class="soon-badge">Coming soon</span>{gaming.empty}</div>}
+      </div>
+    </section>
+
+    <section id="music" class="about-sec" aria-labelledby="music-h">
+      <div class="about-sec-head"><h2 id="music-h">On repeat</h2><span class="muted">{music.subtitle}</span></div>
+      {(music.tracks.length || music.genres.length || music.concert) ? (
+        <div class="about-grid about-grid--2">
+          {music.tracks.length > 0 && (
+            <ol class="tracks">
+              {music.tracks.map((t, i) => <li><span class="track-n">{i + 1}</span><span class="track-art" aria-hidden="true"></span><span class="track-meta"><strong>{t.title}</strong><span class="muted small">{t.artist}</span></span></li>)}
+            </ol>
+          )}
+          <div class="music-side">
+            {music.genres.length > 0 && (<><span class="mini-label">Genres I live in</span><ul class="chips">{music.genres.map((g) => <li>{g}</li>)}</ul></>)}
+            {music.concert && (<><span class="mini-label">Best concert I've been to</span><strong class="concert">{music.concert}</strong></>)}
+            {music.playlist && <a class="label" href={music.playlist} target="_blank" rel="noopener">My playlist ↗</a>}
+          </div>
+        </div>
+      ) : <div class="a-empty"><span class="soon-badge">Coming soon</span>{music.empty}</div>}
+    </section>
+
+    <section id="places" class="about-sec" aria-labelledby="places-h">
+      <div class="about-sec-head"><h2 id="places-h">Places I've been</h2><span class="muted">{places.subtitle}</span></div>
+      <Globe />
+    </section>
+
+    <section id="lola" class="about-sec lola" aria-labelledby="lola-h">
+      <div class="photos lola-photos">
+        {lola.photos.map((ph) =>
+          ph.src
+            ? <img class="photo" src={link(`/${ph.src}`)} alt={ph.alt} loading="lazy" />
+            : <div class="photo photo--art" role="img" aria-label={ph.label}>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2" ry="2.6"/><ellipse cx="10" cy="6.5" rx="2" ry="2.6"/><ellipse cx="14.5" cy="6.5" rx="2" ry="2.6"/><ellipse cx="18.5" cy="10" rx="2" ry="2.6"/><path d="M12 11.5c-3 0-6 3.6-6 6.2 0 1.6 1.3 2.3 2.8 2.3 1.4 0 2.1-.7 3.2-.7s1.8.7 3.2.7c1.5 0 2.8-.7 2.8-2.3 0-2.6-3-6.2-6-6.2z"/></svg>
+                <span>{ph.label}</span>
+              </div>
+        )}
+      </div>
+      <div class="lola-text">
+        <span class="mini-label">Lola</span>
+        <h2 id="lola-h">{lola.heading}</h2>
+        <p>{lola.text}</p>
+      </div>
+    </section>
+  </div>
+</Base>

@@ -32,10 +32,11 @@ export const about = [
 ];
 
 export const offTheClock = {
-  text: 'Weekends in the mountains. My goldendoodle sets the itinerary: no river or creek, no trip. Otherwise: side projects, gaming, family.',
+  text: 'Weekends in the mountains with Lola, my goldendoodle: no river or creek, no trip. Otherwise: books, movies, games and a playlist on repeat.',
+  more: { label: 'More about me', href: '/about' },
   // Replace with real photos in public/photos/ (e.g. { src: 'photos/dog.jpg', alt: '...' }).
   photos: [
-    { src: null as string | null, alt: 'Me and my goldendoodle', label: 'With my goldendoodle', icon: 'paw' },
+    { src: null as string | null, alt: 'Me and Lola, my goldendoodle', label: 'With Lola', icon: 'paw' },
     { src: null as string | null, alt: 'A Colorado mountain town', label: 'Colorado mountain towns', icon: 'mountain' },
   ],
 };

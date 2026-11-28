@@ -11,6 +11,9 @@
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

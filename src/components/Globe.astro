@@ -1,0 +1,140 @@
+---
+// Interactive globe of places visited. Data: src/data/about.ts (places.trips).
+import { places } from '../data/about';
+
+const trips = places.trips;
+const pins = trips.flatMap((t, ti) => t.stops.map((s) => ({ ...s, trip: ti, home: !!t.home })));
+const countries = new Set(trips.map((t) => t.country)).size;
+const states = new Set(trips.filter((t) => t.usState).map((t) => t.usState)).size;
+const data = JSON.stringify({ pins, trips: trips.map((t) => ({ lat: t.stops[0].lat, lng: t.stops[0].lng })) });
+---
+<div class="globe-wrap">
+  <div class="globe-box">
+    <svg class="globe" viewBox="0 0 440 440" role="img" aria-label={`Globe with ${pins.length} places I have visited`}>
+      <circle class="globe-sphere" cx="220" cy="220" r="210"></circle>
+      <path class="globe-grat" d=""></path>
+      <g class="globe-land"></g>
+      <g class="globe-pins"></g>
+    </svg>
+    <p class="globe-hint">Drag to spin</p>
+  </div>
+  <div class="globe-side">
+    <dl class="globe-stats">
+      <div><dd>{countries}</dd><dt>countries</dt></div>
+      <div><dd>{states}</dd><dt>US states</dt></div>
+      <div><dd>{pins.length}</dd><dt>places pinned</dt></div>
+    </dl>
+    <ul class="trip-list">
+      {trips.map((t, i) => (
+        <li>
+          <button type="button" class={`trip${t.home ? ' trip--home' : ''}`} data-trip={i}>
+            <span class="trip-dot" aria-hidden="true"></span>
+            <span class="trip-main">
+              <strong>{t.place}</strong>
+              {t.stops.length > 1 && <span class="trip-stops">{t.stops.map((s) => s.name).join(' · ')}</span>}
+              {t.memory && <span class="trip-memory">{t.memory}</span>}
+            </span>
+            {t.when && <span class="trip-when">{t.when}</span>}
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="globe-note">Select a place to spin the globe to it.</p>
+  </div>
+</div>
+<script type="application/json" id="globe-data" set:html={data}></script>
+
+<script>
+  import { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoInterpolate } from 'd3-geo';
+  import { feature } from 'topojson-client';
+  import world from 'world-atlas/countries-110m.json';
+
+  const svg = document.querySelector<SVGSVGElement>('.globe');
+  if (svg) {
+    const { pins, trips } = JSON.parse(document.getElementById('globe-data')!.textContent || '{}');
+    const R = 210, C = 220;
+    const proj = geoOrthographic().scale(R).translate([C, C]).clipAngle(90).rotate([95, -30]);
+    const path = geoPath(proj);
+    const land = feature(world as any, (world as any).objects.countries) as any;
+    const NS = 'http://www.w3.org/2000/svg';
+    const landG = svg.querySelector('.globe-land')!;
+    const pinG = svg.querySelector('.globe-pins')!;
+    const grat = svg.querySelector('.globe-grat')!;
+    const countryEls = land.features.map(() => { const p = document.createElementNS(NS, 'path'); landG.appendChild(p); return p; });
+    const pinEls = pins.map((p: any) => {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', p.home ? 'pin pin--home' : 'pin');
+      const ring = document.createElementNS(NS, 'circle'); ring.setAttribute('r', p.home ? '11' : '0'); ring.setAttribute('class', 'pin-ring');
+      const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', p.home ? '6' : '4.2'); dot.setAttribute('class', 'pin-dot');
+      const t = document.createElementNS(NS, 'title'); t.textContent = p.name;
+      g.append(ring, dot, t); pinG.appendChild(g); return g;
+    });
+    let active = -1;
+    function draw() {
+      grat.setAttribute('d', path(geoGraticule10()) || '');
+      land.features.forEach((f: any, i: number) => countryEls[i].setAttribute('d', path(f) || ''));
+      const r = proj.rotate();
+      const center: [number, number] = [-r[0], -r[1]];
+      pins.forEach((p: any, i: number) => {
+        const visible = geoDistance([p.lng, p.lat], center) < Math.PI / 2;
+        const xy = proj([p.lng, p.lat]);
+        const g = pinEls[i];
+        if (!visible || !xy) { g.setAttribute('visibility', 'hidden'); return; }
+        g.setAttribute('visibility', 'visible');
+        g.setAttribute('transform', `translate(${xy[0]},${xy[1]})`);
+        g.classList.toggle('pin--active', p.trip === active);
+      });
+    }
+    draw();
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let spinning = !reduce;
+    let last = performance.now();
+    function tick(now: number) {
+      if (spinning) {
+        const r = proj.rotate();
+        proj.rotate([r[0] + (now - last) * 0.006, r[1], r[2]]);
+        draw();
+      }
+      last = now;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // Drag to rotate
+    let dragging = false; let sx = 0; let sy = 0; let sr: [number, number, number] = [0, 0, 0];
+    svg.addEventListener('pointerdown', (e) => {
+      dragging = true; spinning = false; sx = e.clientX; sy = e.clientY; sr = proj.rotate() as any;
+      svg.setPointerCapture(e.pointerId); svg.classList.add('dragging');
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const k = 0.35;
+      const lat = Math.max(-80, Math.min(80, sr[1] - (e.clientY - sy) * k));
+      proj.rotate([sr[0] + (e.clientX - sx) * k, lat, sr[2]]);
+      draw();
+    });
+    const end = () => { dragging = false; svg.classList.remove('dragging'); };
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+
+    // Fly to a trip
+    function flyTo(i: number) {
+      spinning = false; active = i;
+      document.querySelectorAll('.trip').forEach((b) => b.classList.toggle('trip--active', Number((b as HTMLElement).dataset.trip) === i));
+      const from = proj.rotate();
+      const target: [number, number] = [trips[i].lng, trips[i].lat];
+      const interp = geoInterpolate([-from[0], -from[1]], target);
+      if (reduce) { proj.rotate([-target[0], -target[1], 0]); draw(); return; }
+      const t0 = performance.now(); const dur = 1100;
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / dur);
+        const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const c = interp(e);
+        proj.rotate([-c[0], -c[1], 0]); draw();
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    document.querySelectorAll<HTMLButtonElement>('.trip').forEach((b) => b.addEventListener('click', () => flyTo(Number(b.dataset.trip))));
+  }
+</script>
